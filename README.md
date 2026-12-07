@@ -318,3 +318,5 @@ Backend configuration is loaded from environment variables:
 Cloud credentials entered in Settings are scoped to the authenticated Supabase user and stored encrypted in the database. Existing records without an owner remain inaccessible after the tenant migration. Backend environment credentials are never used as a fallback for signed-in user requests.
 
 *.env, *.pem, private keys, and database files are strictly excluded via .gitignore.*
+
+Thank You
