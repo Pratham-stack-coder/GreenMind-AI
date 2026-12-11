@@ -6,6 +6,9 @@ predict_all() function with anomaly detection.
 from __future__ import annotations
 
 import json
+import hashlib
+import importlib.metadata
+import logging
 from pathlib import Path
 from typing import NamedTuple
 
@@ -16,6 +19,9 @@ HERE = Path(__file__).resolve().parent
 MODEL_DIR = HERE
 METRICS_FILE = HERE / "metrics.json"
 FEATURE_IMPORTANCE_FILE = HERE / "feature_importance.json"
+MANIFEST_FILE = HERE / "evaluation_manifest.json"
+logger = logging.getLogger(__name__)
+MODEL_PROTOCOL_VERSION = 2
 
 CPU_FEATURES = ["cpu", "hour", "day_of_week", "cpu_rolling_avg_1h", "cpu_rolling_std_1h"]
 MEMORY_FEATURES = ["memory", "hour", "day_of_week", "memory_rolling_avg_1h", "memory_rolling_std_1h"]
@@ -25,6 +31,44 @@ CARBON_FEATURES = ["carbon_intensity_gco2_per_kwh", "hour", "day_of_week", "cpu"
 
 _MODELS: dict[str, object] = {}
 _METRICS: dict = {}
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _artifact_is_current(name: str, path: Path) -> bool:
+    if not path.is_file() or not MANIFEST_FILE.is_file():
+        return False
+    try:
+        manifest = json.loads(MANIFEST_FILE.read_text(encoding="utf-8"))
+        expected_features = {
+            "cpu": CPU_FEATURES,
+            "memory": MEMORY_FEATURES,
+            "network": NETWORK_FEATURES,
+            "cost": COST_FEATURES,
+            "carbon": CARBON_FEATURES,
+        }
+        current_software = {
+            "numpy": importlib.metadata.version("numpy"),
+            "scikit_learn": importlib.metadata.version("scikit-learn"),
+            "joblib": importlib.metadata.version("joblib"),
+        }
+        return (
+            manifest.get("schema_version") == MODEL_PROTOCOL_VERSION
+            and manifest.get("model", {}).get("features_by_target") == expected_features
+            and all(
+                manifest.get("software", {}).get(key) == version
+                for key, version in current_software.items()
+            )
+            and manifest.get("artifacts_sha256", {}).get(path.name) == _sha256(path)
+        )
+    except (OSError, ValueError, KeyError, TypeError, importlib.metadata.PackageNotFoundError):
+        return False
 
 # Anomaly z-score threshold
 ANOMALY_THRESHOLD = 2.5
@@ -41,27 +85,24 @@ def _load(name: str):
     if name not in _MODELS:
         path = HERE / f"{name}_model.pkl"
         model = None
-        if path.exists():
+        if _artifact_is_current(name, path):
             try:
                 model = joblib.load(path)
             except Exception as e:
                 logger.warning("Failed to load %s (%s). Re-training...", path, e)
                 model = None
-        elif name == "cpu":
-            legacy = HERE / "model.pkl"
-            if legacy.exists():
-                try:
-                    model = joblib.load(legacy)
-                except Exception:
-                    model = None
 
         if model is None:
-            logger.info("Model %s missing or incompatible with active environment. Training now...", name)
+            logger.info("Model %s is missing or stale. Re-training all models...", name)
             try:
                 from .train import main as train_main
             except ImportError:
                 from train import main as train_main
+            _MODELS.clear()
+            _METRICS.clear()
             train_main()
+            if not _artifact_is_current(name, path):
+                raise FileNotFoundError(f"Could not create a current model artifact for {name}")
             model = joblib.load(path)
 
         _MODELS[name] = model
@@ -76,7 +117,6 @@ class Forecast(NamedTuple):
     predicted: float
     delta_pct: float
     anomaly: bool
-    confidence: float
 
 
 def _detect_anomaly(name: str, value: float) -> bool:
@@ -98,9 +138,7 @@ def predict_cpu(cpu: float, hour: float, day_of_week: int,
     df = pd.DataFrame([[cpu, hour, day_of_week, cpu_rolling_avg_1h, cpu_rolling_std_1h]], columns=CPU_FEATURES)
     pred = _clip(float(model.predict(df)[0]), 0, 100)
     delta = round((pred - cpu) / max(cpu, 1) * 100, 1)
-    mae = _METRICS.get("cpu", {}).get("mae", 4.0)
-    confidence = round(_clip(1.0 - mae / 100, 0.5, 0.99), 2)
-    return Forecast(round(cpu, 2), round(pred, 2), delta, _detect_anomaly("cpu", pred), confidence)
+    return Forecast(round(cpu, 2), round(pred, 2), delta, _detect_anomaly("cpu", pred))
 
 
 def predict_memory(memory: float, hour: float, day_of_week: int,
@@ -115,7 +153,7 @@ def predict_memory(memory: float, hour: float, day_of_week: int,
     except FileNotFoundError:
         pred = memory * 1.02  # graceful fallback
     delta = round((pred - memory) / max(memory, 1) * 100, 1)
-    return Forecast(round(memory, 2), round(pred, 2), delta, _detect_anomaly("memory", pred), 0.88)
+    return Forecast(round(memory, 2), round(pred, 2), delta, _detect_anomaly("memory", pred))
 
 
 def predict_network(network: float, hour: float, day_of_week: int,
@@ -130,7 +168,7 @@ def predict_network(network: float, hour: float, day_of_week: int,
     except FileNotFoundError:
         pred = network * 1.01
     delta = round((pred - network) / max(network, 1) * 100, 1)
-    return Forecast(round(network, 2), round(pred, 2), delta, _detect_anomaly("network", pred), 0.85)
+    return Forecast(round(network, 2), round(pred, 2), delta, _detect_anomaly("network", pred))
 
 
 def predict_cost(cpu: float, memory: float, cost_usd: float,
@@ -142,7 +180,7 @@ def predict_cost(cpu: float, memory: float, cost_usd: float,
     except FileNotFoundError:
         pred = cost_usd * (1 + (cpu / 100) * 0.1)
     delta = round((pred - cost_usd) / max(cost_usd, 0.001) * 100, 1)
-    return Forecast(round(cost_usd, 4), round(pred, 4), delta, _detect_anomaly("cost", pred), 0.87)
+    return Forecast(round(cost_usd, 4), round(pred, 4), delta, _detect_anomaly("cost", pred))
 
 
 def predict_carbon(intensity: float, hour: float, day_of_week: int, cpu: float) -> Forecast:
@@ -151,9 +189,10 @@ def predict_carbon(intensity: float, hour: float, day_of_week: int, cpu: float) 
         df = pd.DataFrame([[intensity, hour, day_of_week, cpu]], columns=CARBON_FEATURES)
         pred = _clip(float(model.predict(df)[0]), 0, 2000)
     except FileNotFoundError:
-        pred = intensity * 0.35 * 0.25  # kwh estimate
-    delta = round((pred - intensity * 0.35 * 0.25) / max(intensity * 0.35 * 0.25, 0.1) * 100, 1)
-    return Forecast(round(intensity * 0.35 * 0.25, 2), round(pred, 2), delta, _detect_anomaly("carbon", pred), 0.86)
+        pred = intensity * 0.35  # gCO2/hour at the assumed 0.35 kW power draw
+    current_estimate = intensity * 0.35
+    delta = round((pred - current_estimate) / max(current_estimate, 0.1) * 100, 1)
+    return Forecast(round(current_estimate, 2), round(pred, 2), delta, _detect_anomaly("carbon", pred))
 
 
 def model_info() -> dict:
@@ -207,7 +246,6 @@ def predict_next_cpu(current_cpu: float, hour: float = 12.0, day_of_week: float 
         "predicted_cpu": f.predicted,
         "delta_percent": f.delta_pct,
         "anomaly": f.anomaly,
-        "confidence": f.confidence,
         "risk": risk,
     }
 
@@ -230,8 +268,12 @@ class MultiMetricPredictor:
         )
         return {k: v.predicted for k, v in preds.items()}
 
-    def forecast_multi_step(self, current_metrics: dict[str, float], steps: int = 12, current_hour: int = 12, current_day: int = 0) -> dict[str, list[dict]]:
-        """Forecast multiple time steps ahead (e.g. 12 steps x 5 min = 60 min)."""
+    def forecast_multi_step(self, current_metrics: dict[str, float], steps: int = 1, current_hour: int = 12, current_day: int = 0) -> dict[str, list[dict]]:
+        """Return hourly points; only the first is a direct one-hour forecast.
+
+        Later points recursively feed prior predictions back as features and are
+        explicitly marked extrapolations. They are not separately validated.
+        """
         from datetime import datetime, timezone, timedelta
         now = datetime.now(timezone.utc)
         results: dict[str, list[dict]] = {
@@ -246,31 +288,38 @@ class MultiMetricPredictor:
         mem = current_metrics.get("memory", 55.0)
         net = current_metrics.get("network", 250.0)
         cost = current_metrics.get("cost", 0.19)
-        carb = current_metrics.get("carbon", 40.0)
+        carbon_intensity = current_metrics.get("carbon_intensity_gco2_per_kwh", 350.0)
 
         for step in range(1, steps + 1):
-            step_time = now + timedelta(minutes=step * 5)
-            h = step_time.hour
-            d = step_time.weekday()
-            
-            p = predict_all(cpu=cpu, memory=mem, network=net, cost_usd=cost, carbon_intensity=carb, hour=float(h), day_of_week=d)
-            
-            # update rolling values for next step
+            step_time = now + timedelta(hours=step)
+            absolute_hour = current_hour + step
+            h = absolute_hour % 24
+            d = (current_day + absolute_hour // 24) % 7
+
+            p = predict_all(
+                cpu=cpu,
+                memory=mem,
+                network=net,
+                cost_usd=cost,
+                carbon_intensity=carbon_intensity,
+                hour=float(h),
+                day_of_week=d,
+            )
+
             cpu = 0.7 * cpu + 0.3 * p["cpu"].predicted
             mem = 0.8 * mem + 0.2 * p["memory"].predicted
             net = 0.7 * net + 0.3 * p["network"].predicted
             cost = p["cost"].predicted
-            carb = p["carbon"].predicted
 
             for target in ["cpu", "memory", "network", "cost", "carbon"]:
                 results[target].append({
                     "step": step,
-                    "minutes_ahead": step * 5,
+                    "minutes_ahead": step * 60,
                     "predicted": p[target].predicted,
                     "delta_pct": p[target].delta_pct,
                     "anomaly": p[target].anomaly,
-                    "confidence": p[target].confidence,
                     "timestamp": step_time.isoformat(),
+                    "forecast_type": "direct_one_hour" if step == 1 else "recursive_extrapolation",
                 })
 
         return results

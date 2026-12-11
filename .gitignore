@@ -49,3 +49,6 @@ backend/*.db*
 credentials
 credentials.json
 service-account*.json
+# Reproducibility build outputs and local scratch
+/research/manuscript/build/
+/work/

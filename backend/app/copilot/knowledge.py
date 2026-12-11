@@ -38,7 +38,7 @@ DOCUMENTS = [
         "topic": "performance",
         "content": (
             "Reactive auto-scaling triggers after thresholds are breached (e.g. 75% CPU for 5 minutes), exposing users to latency spikes. "
-            "GreenMind ML forecasting models project resource demand 60 minutes ahead, enabling pre-warming and proactive scale-out 15 minutes before peak traffic."
+            "GreenMind's prototype returns one-hour point forecasts from synthetic-trained models. They can inform a human review, but are not validated against production workload traces for the five forecast targets and do not trigger pre-warming or automatic scaling."
         ),
     },
     {

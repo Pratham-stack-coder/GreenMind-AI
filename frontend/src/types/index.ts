@@ -50,7 +50,6 @@ export interface MetricForecast {
   predicted: number
   delta_pct: number
   anomaly: boolean
-  confidence: number
 }
 
 export interface PredictResponse {

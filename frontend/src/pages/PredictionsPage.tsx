@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import { motion } from 'framer-motion'
 import {
-  Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
-  BarChart, Bar, Cell, ReferenceLine, ComposedChart,
+  XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
+  BarChart, Bar, Cell,
 } from 'recharts'
 import { AlertTriangle, RefreshCw } from 'lucide-react'
 import { useAppStore } from '../store'
@@ -158,7 +158,6 @@ export default function PredictionsPage() {
                       {fc.delta_pct > 0 ? '+' : ''}{fc.delta_pct.toFixed(1)}%
                     </span>
                     {fc.anomaly && <span className="badge badge-red" style={{ fontSize: 9 }}>ANOMALY</span>}
-                    <span className="text-xs text-muted">{(fc.confidence * 100).toFixed(0)}% conf.</span>
                   </div>
                   <div className="progress-track mt-2">
                     <div
@@ -178,64 +177,10 @@ export default function PredictionsPage() {
         })}
       </div>
 
-      {/* Confidence band forecast chart */}
+      {/* Evidence and uncertainty note */}
       {forecast && (
-        <div className="card mb-4">
-          <div className="flex items-center justify-between mb-3">
-            <div>
-              <h3 style={{ fontSize: 14, fontWeight: 700 }}>CPU Forecast with Confidence Band</h3>
-              <p className="text-xs text-muted mt-1">
-                Shaded area shows ±{(((forecast.cpu as any)?.confidence_interval || 0.1) * 100).toFixed(0)}% confidence interval
-              </p>
-            </div>
-            <span className="badge badge-emerald">
-              {((forecast.cpu as any)?.confidence * 100 || 95).toFixed(0)}% confidence
-            </span>
-          </div>
-          {(() => {
-            const cpu = forecast.cpu as any
-            if (!cpu) return null
-            const now = cpu.current
-            const predicted = cpu.predicted
-            const ci = cpu.confidence_interval || 0.1
-            // Build a simulated 60-min trajectory
-            const points = Array.from({ length: 13 }, (_, i) => {
-              const t = i * 5
-              const progress = i / 12
-              const val = now + (predicted - now) * progress + Math.sin(progress * Math.PI) * 3
-              const band = ci * 100 * (0.5 + progress * 0.7)
-              return {
-                min: Math.max(0, val - band),
-                max: Math.min(100, val + band),
-                cpu: val,
-                label: t === 0 ? 'Now' : `+${t}m`,
-              }
-            })
-            return (
-              <div className="chart-container" style={{ height: 200 }}>
-                <ResponsiveContainer width="100%" height="100%">
-                  <ComposedChart data={points}>
-                    <defs>
-                      <linearGradient id="bandGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#16a34a" stopOpacity={0.2} />
-                        <stop offset="95%" stopColor="#16a34a" stopOpacity={0.03} />
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
-                    <XAxis dataKey="label" tick={{ fontSize: 10, fill: 'var(--text-muted)' }} />
-                    <YAxis domain={[0, 100]} tick={{ fontSize: 10, fill: 'var(--text-muted)' }} tickFormatter={v => `${v}%`} />
-                    <Tooltip content={<ChartTooltip />} />
-                    {/* Confidence band */}
-                    <Area type="monotone" dataKey="max" stroke="transparent" fill="url(#bandGrad)" legendType="none" name="Upper bound" />
-                    <Area type="monotone" dataKey="min" stroke="transparent" fill="#FFFFFF" legendType="none" name="Lower bound" />
-                    {/* Actual prediction line */}
-                    <Area type="monotone" dataKey="cpu" stroke="#16a34a" fill="#DCFCE7" strokeWidth={2.5} dot={false} name="CPU Forecast" />
-                    <ReferenceLine y={now} stroke="rgba(217,119,6,0.6)" strokeDasharray="4 3" label={{ value: 'current', fill: 'var(--amber-600)', fontSize: 9, position: 'insideTopRight' }} />
-                  </ComposedChart>
-                </ResponsiveContainer>
-              </div>
-            )
-          })()}
+        <div className="card mb-4 text-xs text-secondary">
+          These are one-hour point forecasts. Prediction intervals are not calibrated. Cost and carbon values are modeled estimates, not billing or meter readings.
         </div>
       )}
 

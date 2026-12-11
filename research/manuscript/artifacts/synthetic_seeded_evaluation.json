@@ -1,0 +1,2570 @@
+{
+  "data_source": "deterministic synthetic generator; not provider-observed",
+  "days_per_run": 60,
+  "experiment": "synthetic_one_hour_forecast_repeated_seeds",
+  "per_seed": [
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 6.361048516901921,
+            "mase": 1.354027853513276,
+            "r2": 0.6094259818454713,
+            "rmse": 7.9085958358456505
+          },
+          "rolling_mean": {
+            "mae": 7.115551067409836,
+            "mase": 1.51463305346105,
+            "r2": 0.5406987948124793,
+            "rmse": 8.576231576768679
+          },
+          "seasonal_naive": {
+            "mae": 7.261586114187177,
+            "mase": 1.5457184194035092,
+            "r2": 0.41669429062552166,
+            "rmse": 9.664865632591999
+          }
+        },
+        "feature_importance": {
+          "cpu": 0.690403,
+          "cpu_rolling_avg_1h": 0.041849,
+          "cpu_rolling_std_1h": 0.001613,
+          "day_of_week": 0.037417,
+          "hour": 0.228718
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 40.9,
+        "mae": 3.7596745497378428,
+        "mase": 0.8002932294830846,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 6.361048516901921,
+        "r2": 0.860478435830866,
+        "rmse": 4.726812497715615,
+        "rolling_mae": 7.115551067409836,
+        "seasonal_naive_mae": 7.261586114187177,
+        "target_unit": "percentage points"
+      },
+      "seed": 0,
+      "target": "cpu"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 3.9610873737318126,
+            "mase": 1.1513172070418425,
+            "r2": 0.32672939122528744,
+            "rmse": 4.98131480353822
+          },
+          "rolling_mean": {
+            "mae": 4.071572706275806,
+            "mase": 1.1834305265629412,
+            "r2": 0.32063829799865984,
+            "rmse": 5.00379709799531
+          },
+          "seasonal_naive": {
+            "mae": 3.3208288175864342,
+            "mase": 0.9652216673336471,
+            "r2": 0.5213311247889286,
+            "rmse": 4.200168902466285
+          }
+        },
+        "feature_importance": {
+          "day_of_week": 0.000714,
+          "hour": 0.350539,
+          "memory": 0.45761,
+          "memory_rolling_avg_1h": 0.183201,
+          "memory_rolling_std_1h": 0.007937
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 24.63,
+        "mae": 2.9856346260930806,
+        "mase": 0.8677951770910957,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 3.9610873737318126,
+        "r2": 0.6263596240470115,
+        "rmse": 3.71087273875281,
+        "rolling_mae": 4.071572706275806,
+        "seasonal_naive_mae": 3.3208288175864342,
+        "target_unit": "percentage points"
+      },
+      "seed": 0,
+      "target": "memory"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 80.62253662885495,
+            "mase": 1.3857810379770157,
+            "r2": 0.587582812743404,
+            "rmse": 100.15670385541866
+          },
+          "rolling_mean": {
+            "mae": 92.41953340983306,
+            "mase": 1.588553800131765,
+            "r2": 0.4981185610575475,
+            "rmse": 110.48726235272659
+          },
+          "seasonal_naive": {
+            "mae": 78.72760863493833,
+            "mase": 1.3532100548238803,
+            "r2": 0.5619382619273883,
+            "rmse": 103.2236725342845
+          }
+        },
+        "feature_importance": {
+          "day_of_week": 0.037166,
+          "hour": 0.267016,
+          "network": 0.682257,
+          "network_rolling_avg_1h": 0.012233,
+          "network_rolling_std_1h": 0.001328
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 47.39,
+        "mae": 42.41911835925632,
+        "mase": 0.729121314311529,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 80.62253662885495,
+        "r2": 0.8803534527343656,
+        "rmse": 53.94630838607441,
+        "rolling_mae": 92.41953340983306,
+        "seasonal_naive_mae": 78.72760863493833,
+        "target_unit": "Mbps"
+      },
+      "seed": 0,
+      "target": "network"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 0.012642231559630764,
+            "mase": 1.032399668441298,
+            "r2": 0.025086355786948733,
+            "rmse": 0.015787711133886845
+          },
+          "rolling_mean": {
+            "mae": 0.011139308172510302,
+            "mase": 0.9096667791379196,
+            "r2": 0.23377676104011402,
+            "rmse": 0.013996316579456823
+          },
+          "seasonal_naive": {
+            "mae": 0.013437903366587069,
+            "mase": 1.0973764334859155,
+            "r2": -0.10327660099251856,
+            "rmse": 0.016794933981659228
+          }
+        },
+        "feature_importance": {
+          "cost_usd": 0.023548,
+          "cpu": 0.691017,
+          "day_of_week": 0.046394,
+          "hour": 0.195975,
+          "memory": 0.043066
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 28.8,
+        "mae": 0.009001275153407234,
+        "mase": 0.7350690770133256,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 0.012642231559630764,
+        "r2": 0.5064394973404185,
+        "rmse": 0.011233272551009756,
+        "rolling_mae": 0.011139308172510302,
+        "seasonal_naive_mae": 0.013437903366587069,
+        "target_unit": "USD/hour"
+      },
+      "seed": 0,
+      "target": "cost"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 7.468203262073271,
+            "mase": 1.203393888252919,
+            "r2": 0.7203784839302168,
+            "rmse": 9.344099889543713
+          },
+          "rolling_mean": {
+            "mae": 7.863525673360788,
+            "mase": 1.2670944273168137,
+            "r2": 0.6850449740597708,
+            "rmse": 9.916911806121691
+          },
+          "seasonal_naive": {
+            "mae": 5.6937862578319205,
+            "mase": 0.9174720268381158,
+            "r2": 0.8392363448408786,
+            "rmse": 7.085102137631674
+          }
+        },
+        "feature_importance": {
+          "carbon_intensity_gco2_per_kwh": 0.82221,
+          "cpu": 0.005365,
+          "day_of_week": 0.000297,
+          "hour": 0.172128
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 44.97,
+        "mae": 4.110051804740634,
+        "mase": 0.6622759248326459,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 7.468203262073271,
+        "r2": 0.915222300211378,
+        "rmse": 5.145090212032231,
+        "rolling_mae": 7.863525673360788,
+        "seasonal_naive_mae": 5.6937862578319205,
+        "target_unit": "gCO2/hour (synthetic proxy)"
+      },
+      "seed": 0,
+      "target": "carbon"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 6.409883540162842,
+            "mase": 1.3712705539800694,
+            "r2": 0.6006733385133067,
+            "rmse": 7.871123143753597
+          },
+          "rolling_mean": {
+            "mae": 7.1425571274383275,
+            "mase": 1.5280118909504905,
+            "r2": 0.5323961681314537,
+            "rmse": 8.517489052395822
+          },
+          "seasonal_naive": {
+            "mae": 7.083638953279516,
+            "mase": 1.5154074876392574,
+            "r2": 0.42888713566016345,
+            "rmse": 9.413118472773169
+          }
+        },
+        "feature_importance": {
+          "cpu": 0.687842,
+          "cpu_rolling_avg_1h": 0.042924,
+          "cpu_rolling_std_1h": 0.002656,
+          "day_of_week": 0.037978,
+          "hour": 0.228601
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 41.48,
+        "mae": 3.7510618015418595,
+        "mase": 0.8024670904524901,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 6.409883540162842,
+        "r2": 0.8612024859038594,
+        "rmse": 4.64048525716354,
+        "rolling_mae": 7.1425571274383275,
+        "seasonal_naive_mae": 7.083638953279516,
+        "target_unit": "percentage points"
+      },
+      "seed": 1,
+      "target": "cpu"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 3.929983047486922,
+            "mase": 1.1498814694987751,
+            "r2": 0.30784681709808304,
+            "rmse": 4.947709184050699
+          },
+          "rolling_mean": {
+            "mae": 3.9958433876427586,
+            "mase": 1.1691516759615002,
+            "r2": 0.32823116798956675,
+            "rmse": 4.874308129332137
+          },
+          "seasonal_naive": {
+            "mae": 3.294442713902555,
+            "mase": 0.9639274732913231,
+            "r2": 0.5127679650465025,
+            "rmse": 4.1511743296854435
+          }
+        },
+        "feature_importance": {
+          "day_of_week": 0.001238,
+          "hour": 0.357438,
+          "memory": 0.440692,
+          "memory_rolling_avg_1h": 0.192719,
+          "memory_rolling_std_1h": 0.007912
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 27.38,
+        "mae": 2.854091686371518,
+        "mase": 0.8350843000474901,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 3.929983047486922,
+        "r2": 0.638204531748473,
+        "rmse": 3.577129113767317,
+        "rolling_mae": 3.9958433876427586,
+        "seasonal_naive_mae": 3.294442713902555,
+        "target_unit": "percentage points"
+      },
+      "seed": 1,
+      "target": "memory"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 80.16054645186698,
+            "mase": 1.3914403298505686,
+            "r2": 0.600984150880065,
+            "rmse": 98.19401427907518
+          },
+          "rolling_mean": {
+            "mae": 90.81056892074022,
+            "mase": 1.5763052220317,
+            "r2": 0.516204625950548,
+            "rmse": 108.12367471722159
+          },
+          "seasonal_naive": {
+            "mae": 80.7276545939943,
+            "mase": 1.4012842889460373,
+            "r2": 0.5324217813545975,
+            "rmse": 106.29603809589469
+          }
+        },
+        "feature_importance": {
+          "day_of_week": 0.032056,
+          "hour": 0.2527,
+          "network": 0.696116,
+          "network_rolling_avg_1h": 0.017555,
+          "network_rolling_std_1h": 0.001573
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 48.1,
+        "mae": 41.60454630494681,
+        "mase": 0.7221787549639409,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 80.16054645186698,
+        "r2": 0.8880634287391265,
+        "rmse": 52.00869319484096,
+        "rolling_mae": 90.81056892074022,
+        "seasonal_naive_mae": 80.7276545939943,
+        "target_unit": "Mbps"
+      },
+      "seed": 1,
+      "target": "network"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 0.012569635514649784,
+            "mase": 1.027576710579631,
+            "r2": -0.05813721903798519,
+            "rmse": 0.015908642296187745
+          },
+          "rolling_mean": {
+            "mae": 0.01092782111762924,
+            "mase": 0.8933572071177873,
+            "r2": 0.2054423901539727,
+            "rmse": 0.01378557284053764
+          },
+          "seasonal_naive": {
+            "mae": 0.012966828422187406,
+            "mase": 1.0600475153947253,
+            "r2": -0.1202710081613243,
+            "rmse": 0.01636905734095075
+          }
+        },
+        "feature_importance": {
+          "cost_usd": 0.017512,
+          "cpu": 0.710084,
+          "day_of_week": 0.040128,
+          "hour": 0.195954,
+          "memory": 0.036321
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 29.05,
+        "mae": 0.00891802384198785,
+        "mase": 0.7290548396363683,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 0.012569635514649784,
+        "r2": 0.4797140378974407,
+        "rmse": 0.011155349355167472,
+        "rolling_mae": 0.01092782111762924,
+        "seasonal_naive_mae": 0.012966828422187406,
+        "target_unit": "USD/hour"
+      },
+      "seed": 1,
+      "target": "cost"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 7.405997735590252,
+            "mase": 1.210086049909877,
+            "r2": 0.7400888051958208,
+            "rmse": 9.272356681698074
+          },
+          "rolling_mean": {
+            "mae": 7.98077277946285,
+            "mase": 1.3040001027165828,
+            "r2": 0.692079121176043,
+            "rmse": 10.092463915833061
+          },
+          "seasonal_naive": {
+            "mae": 5.80707632031819,
+            "mase": 0.9488339447107554,
+            "r2": 0.8390710554755972,
+            "rmse": 7.296166195341216
+          }
+        },
+        "feature_importance": {
+          "carbon_intensity_gco2_per_kwh": 0.808822,
+          "cpu": 0.005603,
+          "day_of_week": 0.000637,
+          "hour": 0.184937
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 45.56,
+        "mae": 4.032022430414132,
+        "mase": 0.658803076933293,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 7.405997735590252,
+        "r2": 0.9239309999995131,
+        "rmse": 5.01627676601594,
+        "rolling_mae": 7.98077277946285,
+        "seasonal_naive_mae": 5.80707632031819,
+        "target_unit": "gCO2/hour (synthetic proxy)"
+      },
+      "seed": 1,
+      "target": "carbon"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 6.2735593974521935,
+            "mase": 1.3272634654419875,
+            "r2": 0.6125141619168686,
+            "rmse": 7.7912826146698775
+          },
+          "rolling_mean": {
+            "mae": 7.028904912480819,
+            "mase": 1.487067883056987,
+            "r2": 0.544821512427885,
+            "rmse": 8.444460428339882
+          },
+          "seasonal_naive": {
+            "mae": 7.158888278656491,
+            "mase": 1.5145677698214612,
+            "r2": 0.4187017210456382,
+            "rmse": 9.542904094750634
+          }
+        },
+        "feature_importance": {
+          "cpu": 0.680704,
+          "cpu_rolling_avg_1h": 0.046259,
+          "cpu_rolling_std_1h": 0.002366,
+          "day_of_week": 0.041383,
+          "hour": 0.229289
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 39.09,
+        "mae": 3.821535730930001,
+        "mase": 0.808501910351632,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 6.2735593974521935,
+        "r2": 0.8545513297793937,
+        "rmse": 4.773488912645414,
+        "rolling_mae": 7.028904912480819,
+        "seasonal_naive_mae": 7.158888278656491,
+        "target_unit": "percentage points"
+      },
+      "seed": 2,
+      "target": "cpu"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 4.02332564351477,
+            "mase": 1.1589964795565775,
+            "r2": 0.30997082729684045,
+            "rmse": 5.015728329103372
+          },
+          "rolling_mean": {
+            "mae": 4.091890572518086,
+            "mase": 1.1787479285758689,
+            "r2": 0.3189399923615245,
+            "rmse": 4.983023885154486
+          },
+          "seasonal_naive": {
+            "mae": 3.441079157432862,
+            "mase": 0.9912691595741968,
+            "r2": 0.48924815811549804,
+            "rmse": 4.31524293459943
+          }
+        },
+        "feature_importance": {
+          "day_of_week": 0.00032,
+          "hour": 0.354222,
+          "memory": 0.48997,
+          "memory_rolling_avg_1h": 0.147334,
+          "memory_rolling_std_1h": 0.008155
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 25.1,
+        "mae": 3.0135330336741784,
+        "mase": 0.8681062599756731,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 4.02332564351477,
+        "r2": 0.6183188072125911,
+        "rmse": 3.7303592629453313,
+        "rolling_mae": 4.091890572518086,
+        "seasonal_naive_mae": 3.441079157432862,
+        "target_unit": "percentage points"
+      },
+      "seed": 2,
+      "target": "memory"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 79.0106382986017,
+            "mase": 1.3357120543223298,
+            "r2": 0.5988194074651974,
+            "rmse": 98.40257179956242
+          },
+          "rolling_mean": {
+            "mae": 91.03851165931721,
+            "mase": 1.5390489185943712,
+            "r2": 0.5024734421030409,
+            "rmse": 109.58336328467318
+          },
+          "seasonal_naive": {
+            "mae": 82.35202890905953,
+            "mase": 1.392199836381761,
+            "r2": 0.5230124260098037,
+            "rmse": 107.29760398274445
+          }
+        },
+        "feature_importance": {
+          "day_of_week": 0.037779,
+          "hour": 0.26289,
+          "network": 0.684613,
+          "network_rolling_avg_1h": 0.012712,
+          "network_rolling_std_1h": 0.002006
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 45.86,
+        "mae": 42.774209570566036,
+        "mase": 0.7231181593748212,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 79.0106382986017,
+        "r2": 0.8806170664496492,
+        "rmse": 53.679395264201354,
+        "rolling_mae": 91.03851165931721,
+        "seasonal_naive_mae": 82.35202890905953,
+        "target_unit": "Mbps"
+      },
+      "seed": 2,
+      "target": "network"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 0.012938025043307428,
+            "mase": 1.0723696113642667,
+            "r2": -0.059079055302696526,
+            "rmse": 0.016353038171463653
+          },
+          "rolling_mean": {
+            "mae": 0.010844747715998455,
+            "mase": 0.8988680926664708,
+            "r2": 0.26241537298206374,
+            "rmse": 0.013647094190784175
+          },
+          "seasonal_naive": {
+            "mae": 0.013255632774784983,
+            "mase": 1.0986945626942266,
+            "r2": -0.08609453783115328,
+            "rmse": 0.016560295254322097
+          }
+        },
+        "feature_importance": {
+          "cost_usd": 0.020547,
+          "cpu": 0.691879,
+          "day_of_week": 0.048954,
+          "hour": 0.205288,
+          "memory": 0.033332
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 32.04,
+        "mae": 0.008792635113582704,
+        "mase": 0.7287785166637849,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 0.012938025043307428,
+        "r2": 0.5099346842216741,
+        "rmse": 0.011124006758947617,
+        "rolling_mae": 0.010844747715998455,
+        "seasonal_naive_mae": 0.013255632774784983,
+        "target_unit": "USD/hour"
+      },
+      "seed": 2,
+      "target": "cost"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 7.503630344432646,
+            "mase": 1.2217121858586095,
+            "r2": 0.7164605374397561,
+            "rmse": 9.453993800227282
+          },
+          "rolling_mean": {
+            "mae": 7.908773373278128,
+            "mase": 1.2876760130510612,
+            "r2": 0.6788016723784713,
+            "rmse": 10.062252122741244
+          },
+          "seasonal_naive": {
+            "mae": 5.688238816435251,
+            "mase": 0.9261371308448095,
+            "r2": 0.8390325720177845,
+            "rmse": 7.123239713663505
+          }
+        },
+        "feature_importance": {
+          "carbon_intensity_gco2_per_kwh": 0.821244,
+          "cpu": 0.006376,
+          "day_of_week": 0.000412,
+          "hour": 0.171968
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 45.29,
+        "mae": 4.105180351770851,
+        "mase": 0.6683896501680608,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 7.503630344432646,
+        "r2": 0.9158991815636827,
+        "rmse": 5.1488313690446645,
+        "rolling_mae": 7.908773373278128,
+        "seasonal_naive_mae": 5.688238816435251,
+        "target_unit": "gCO2/hour (synthetic proxy)"
+      },
+      "seed": 2,
+      "target": "carbon"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 6.315420490819984,
+            "mase": 1.363691155234216,
+            "r2": 0.6128573485523949,
+            "rmse": 7.866376238313006
+          },
+          "rolling_mean": {
+            "mae": 7.193564380757675,
+            "mase": 1.5533091003055999,
+            "r2": 0.5314463047859228,
+            "rmse": 8.654039793633928
+          },
+          "seasonal_naive": {
+            "mae": 7.193797976781923,
+            "mase": 1.5533595407842073,
+            "r2": 0.42009166164014267,
+            "rmse": 9.627618681193722
+          }
+        },
+        "feature_importance": {
+          "cpu": 0.693173,
+          "cpu_rolling_avg_1h": 0.037874,
+          "cpu_rolling_std_1h": 0.002245,
+          "day_of_week": 0.040742,
+          "hour": 0.225965
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 41.7,
+        "mae": 3.6821749698634605,
+        "mase": 0.7950934455950457,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 6.315420490819984,
+        "r2": 0.8642704750406873,
+        "rmse": 4.6577520836850885,
+        "rolling_mae": 7.193564380757675,
+        "seasonal_naive_mae": 7.193797976781923,
+        "target_unit": "percentage points"
+      },
+      "seed": 3,
+      "target": "cpu"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 3.944578670386188,
+            "mase": 1.157806352763287,
+            "r2": 0.3244300675937467,
+            "rmse": 4.915330214731584
+          },
+          "rolling_mean": {
+            "mae": 3.983464776611459,
+            "mase": 1.1692201397818733,
+            "r2": 0.3327206038527427,
+            "rmse": 4.885076856180987
+          },
+          "seasonal_naive": {
+            "mae": 3.3719298187985456,
+            "mase": 0.989723387845297,
+            "r2": 0.5024917247469634,
+            "rmse": 4.218108024304291
+          }
+        },
+        "feature_importance": {
+          "day_of_week": 0.000996,
+          "hour": 0.356624,
+          "memory": 0.452879,
+          "memory_rolling_avg_1h": 0.183422,
+          "memory_rolling_std_1h": 0.006079
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 26.33,
+        "mae": 2.9060240624340588,
+        "mase": 0.8529714836286231,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 3.944578670386188,
+        "r2": 0.6274987629169559,
+        "rmse": 3.649903673398508,
+        "rolling_mae": 3.983464776611459,
+        "seasonal_naive_mae": 3.3719298187985456,
+        "target_unit": "percentage points"
+      },
+      "seed": 3,
+      "target": "memory"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 80.79458683859993,
+            "mase": 1.3800614985020914,
+            "r2": 0.6060485547849386,
+            "rmse": 98.11732620414934
+          },
+          "rolling_mean": {
+            "mae": 92.3600337624002,
+            "mase": 1.5776122087296331,
+            "r2": 0.510516225680507,
+            "rmse": 109.36881479497353
+          },
+          "seasonal_naive": {
+            "mae": 79.26622667695409,
+            "mase": 1.3539554052913498,
+            "r2": 0.5337294249743132,
+            "rmse": 106.74397230781227
+          }
+        },
+        "feature_importance": {
+          "day_of_week": 0.038146,
+          "hour": 0.266557,
+          "network": 0.67365,
+          "network_rolling_avg_1h": 0.019706,
+          "network_rolling_std_1h": 0.001941
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 47.54,
+        "mae": 42.38314188451563,
+        "mase": 0.7239512520463429,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 80.79458683859993,
+        "r2": 0.8866104680558979,
+        "rmse": 52.63938867949204,
+        "rolling_mae": 92.3600337624002,
+        "seasonal_naive_mae": 79.26622667695409,
+        "target_unit": "Mbps"
+      },
+      "seed": 3,
+      "target": "network"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 0.01288098377381517,
+            "mase": 1.0490503402377656,
+            "r2": -0.022042862181363976,
+            "rmse": 0.01614484748706739
+          },
+          "rolling_mean": {
+            "mae": 0.011164798863846113,
+            "mase": 0.9092811738970866,
+            "r2": 0.22829673766564162,
+            "rmse": 0.014028930384634992
+          },
+          "seasonal_naive": {
+            "mae": 0.013798670610495719,
+            "mase": 1.123788396364228,
+            "r2": -0.17153867488565155,
+            "rmse": 0.01728533126868089
+          }
+        },
+        "feature_importance": {
+          "cost_usd": 0.015992,
+          "cpu": 0.701637,
+          "day_of_week": 0.038592,
+          "hour": 0.212263,
+          "memory": 0.031516
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 30.76,
+        "mae": 0.008918642684745577,
+        "mase": 0.726350200200606,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 0.01288098377381517,
+        "r2": 0.4899498732633468,
+        "rmse": 0.011405276592680431,
+        "rolling_mae": 0.011164798863846113,
+        "seasonal_naive_mae": 0.013798670610495719,
+        "target_unit": "USD/hour"
+      },
+      "seed": 3,
+      "target": "cost"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 7.596813818027282,
+            "mase": 1.2324735085643777,
+            "r2": 0.7356988065767234,
+            "rmse": 9.291075188119734
+          },
+          "rolling_mean": {
+            "mae": 8.01008704902677,
+            "mase": 1.2995211315819366,
+            "r2": 0.6935588433782807,
+            "rmse": 10.004374923859618
+          },
+          "seasonal_naive": {
+            "mae": 5.674304544639518,
+            "mase": 0.9205740983409664,
+            "r2": 0.8471403597580337,
+            "rmse": 7.065824220658737
+          }
+        },
+        "feature_importance": {
+          "carbon_intensity_gco2_per_kwh": 0.820812,
+          "cpu": 0.006904,
+          "day_of_week": 0.000511,
+          "hour": 0.171773
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 46.51,
+        "mae": 4.063786835391331,
+        "mase": 0.6592908210001488,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 7.596813818027282,
+        "r2": 0.9214371035830221,
+        "rmse": 5.065533079310604,
+        "rolling_mae": 8.01008704902677,
+        "seasonal_naive_mae": 5.674304544639518,
+        "target_unit": "gCO2/hour (synthetic proxy)"
+      },
+      "seed": 3,
+      "target": "carbon"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 6.389688746188148,
+            "mase": 1.3582681128186607,
+            "r2": 0.6022657467850459,
+            "rmse": 7.897105946504216
+          },
+          "rolling_mean": {
+            "mae": 7.067126064226897,
+            "mase": 1.5022722332187894,
+            "r2": 0.5345071237622693,
+            "rmse": 8.543345831731148
+          },
+          "seasonal_naive": {
+            "mae": 6.975618160696873,
+            "mase": 1.4828202266543278,
+            "r2": 0.44061125339923846,
+            "rmse": 9.36544310620538
+          }
+        },
+        "feature_importance": {
+          "cpu": 0.691392,
+          "cpu_rolling_avg_1h": 0.045109,
+          "cpu_rolling_std_1h": 0.002412,
+          "day_of_week": 0.036191,
+          "hour": 0.224896
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 41.47,
+        "mae": 3.7401021787160227,
+        "mase": 0.7950405301141077,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 6.389688746188148,
+        "r2": 0.8614424802441935,
+        "rmse": 4.661079577669633,
+        "rolling_mae": 7.067126064226897,
+        "seasonal_naive_mae": 6.975618160696873,
+        "target_unit": "percentage points"
+      },
+      "seed": 4,
+      "target": "cpu"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 4.152923655298528,
+            "mase": 1.2410829944050576,
+            "r2": 0.31199510360132277,
+            "rmse": 5.1329686568307515
+          },
+          "rolling_mean": {
+            "mae": 4.188356878104238,
+            "mase": 1.2516720574149267,
+            "r2": 0.3250840140207899,
+            "rmse": 5.083908263074634
+          },
+          "seasonal_naive": {
+            "mae": 3.3595669737878358,
+            "mase": 1.0039918346231254,
+            "r2": 0.5303849255670972,
+            "rmse": 4.240761636056185
+          }
+        },
+        "feature_importance": {
+          "day_of_week": 0.000884,
+          "hour": 0.35761,
+          "memory": 0.489331,
+          "memory_rolling_avg_1h": 0.144899,
+          "memory_rolling_std_1h": 0.007275
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 27.44,
+        "mae": 3.0133230802732474,
+        "mase": 0.9005183677778357,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 4.152923655298528,
+        "r2": 0.6300797164295335,
+        "rmse": 3.763803315634377,
+        "rolling_mae": 4.188356878104238,
+        "seasonal_naive_mae": 3.3595669737878358,
+        "target_unit": "percentage points"
+      },
+      "seed": 4,
+      "target": "memory"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 80.01635060498823,
+            "mase": 1.3445597904296502,
+            "r2": 0.59500516158377,
+            "rmse": 98.63655122596701
+          },
+          "rolling_mean": {
+            "mae": 92.16625670106288,
+            "mase": 1.5487215032641224,
+            "r2": 0.49630540590324757,
+            "rmse": 110.00103710453655
+          },
+          "seasonal_naive": {
+            "mae": 81.50476404733334,
+            "mase": 1.3695704395155066,
+            "r2": 0.5222833804575474,
+            "rmse": 107.12684386969703
+          }
+        },
+        "feature_importance": {
+          "day_of_week": 0.039031,
+          "hour": 0.26272,
+          "network": 0.682137,
+          "network_rolling_avg_1h": 0.014896,
+          "network_rolling_std_1h": 0.001217
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 47.63,
+        "mae": 41.90538482745577,
+        "mase": 0.7041597750393438,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 80.01635060498823,
+        "r2": 0.8838430619705473,
+        "rmse": 52.82453861315659,
+        "rolling_mae": 92.16625670106288,
+        "seasonal_naive_mae": 81.50476404733334,
+        "target_unit": "Mbps"
+      },
+      "seed": 4,
+      "target": "network"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 0.012840633073695876,
+            "mase": 1.0620803732840012,
+            "r2": -0.03236904329733692,
+            "rmse": 0.01595461409478989
+          },
+          "rolling_mean": {
+            "mae": 0.011278081918559526,
+            "mase": 0.9328379204705046,
+            "r2": 0.22248809654487545,
+            "rmse": 0.013845936667115949
+          },
+          "seasonal_naive": {
+            "mae": 0.013212037576705417,
+            "mase": 1.092800154071429,
+            "r2": -0.13634836080339174,
+            "rmse": 0.01673880932820169
+          }
+        },
+        "feature_importance": {
+          "cost_usd": 0.019642,
+          "cpu": 0.710058,
+          "day_of_week": 0.043431,
+          "hour": 0.200659,
+          "memory": 0.026211
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 30.5,
+        "mae": 0.00892485370746505,
+        "mase": 0.7381966218275637,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 0.012840633073695876,
+        "r2": 0.4929820700053895,
+        "rmse": 0.011180995594551643,
+        "rolling_mae": 0.011278081918559526,
+        "seasonal_naive_mae": 0.013212037576705417,
+        "target_unit": "USD/hour"
+      },
+      "seed": 4,
+      "target": "cost"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 7.512538026707568,
+            "mase": 1.2095095871305264,
+            "r2": 0.7282816806718202,
+            "rmse": 9.355258376428509
+          },
+          "rolling_mean": {
+            "mae": 7.900740142583952,
+            "mase": 1.2720096609042122,
+            "r2": 0.6893590776113148,
+            "rmse": 10.002893851574516
+          },
+          "seasonal_naive": {
+            "mae": 5.5827053035479475,
+            "mase": 0.8988088396705188,
+            "r2": 0.8500326076044532,
+            "rmse": 6.950159105116766
+          }
+        },
+        "feature_importance": {
+          "carbon_intensity_gco2_per_kwh": 0.827361,
+          "cpu": 0.005568,
+          "day_of_week": 0.000248,
+          "hour": 0.166823
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 45.8,
+        "mae": 4.071501689011806,
+        "mase": 0.6555068752225834,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 7.512538026707568,
+        "r2": 0.9195256103282154,
+        "rmse": 5.091258784862935,
+        "rolling_mae": 7.900740142583952,
+        "seasonal_naive_mae": 5.5827053035479475,
+        "target_unit": "gCO2/hour (synthetic proxy)"
+      },
+      "seed": 4,
+      "target": "carbon"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 6.394147352065668,
+            "mase": 1.3841068152026401,
+            "r2": 0.590127812469476,
+            "rmse": 7.955727335269559
+          },
+          "rolling_mean": {
+            "mae": 7.030697361579134,
+            "mase": 1.5218973849023303,
+            "r2": 0.5339982584738366,
+            "rmse": 8.482999380398716
+          },
+          "seasonal_naive": {
+            "mae": 7.357219585908401,
+            "mase": 1.5925779011815275,
+            "r2": 0.3877483851512885,
+            "rmse": 9.723455591606381
+          }
+        },
+        "feature_importance": {
+          "cpu": 0.696692,
+          "cpu_rolling_avg_1h": 0.037269,
+          "cpu_rolling_std_1h": 0.002679,
+          "day_of_week": 0.038793,
+          "hour": 0.224567
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 42.46,
+        "mae": 3.6795050928379314,
+        "mase": 0.7964827513592622,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 6.394147352065668,
+        "r2": 0.8585435595524942,
+        "rmse": 4.673766680603507,
+        "rolling_mae": 7.030697361579134,
+        "seasonal_naive_mae": 7.357219585908401,
+        "target_unit": "percentage points"
+      },
+      "seed": 5,
+      "target": "cpu"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 4.0746050217934044,
+            "mase": 1.1715290157230571,
+            "r2": 0.31615814917016116,
+            "rmse": 5.093018365272961
+          },
+          "rolling_mean": {
+            "mae": 4.122280456424422,
+            "mase": 1.1852366400716035,
+            "r2": 0.3311878047203072,
+            "rmse": 5.036739573062236
+          },
+          "seasonal_naive": {
+            "mae": 3.417714556717884,
+            "mase": 0.9826600981539457,
+            "r2": 0.5336241878142474,
+            "rmse": 4.205962666809594
+          }
+        },
+        "feature_importance": {
+          "day_of_week": 0.000826,
+          "hour": 0.366291,
+          "memory": 0.421441,
+          "memory_rolling_avg_1h": 0.202774,
+          "memory_rolling_std_1h": 0.008668
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 28.31,
+        "mae": 2.9210885732416,
+        "mase": 0.8398703684764453,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 4.0746050217934044,
+        "r2": 0.6495976707059554,
+        "rmse": 3.6456997335703236,
+        "rolling_mae": 4.122280456424422,
+        "seasonal_naive_mae": 3.417714556717884,
+        "target_unit": "percentage points"
+      },
+      "seed": 5,
+      "target": "memory"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 78.60081551415362,
+            "mase": 1.344755096454082,
+            "r2": 0.6059502413731979,
+            "rmse": 97.79267155377156
+          },
+          "rolling_mean": {
+            "mae": 91.11906344424168,
+            "mase": 1.5589256186369005,
+            "r2": 0.5081012695234792,
+            "rmse": 109.26186985019619
+          },
+          "seasonal_naive": {
+            "mae": 79.84405727200004,
+            "mase": 1.3660253043908872,
+            "r2": 0.546846804749376,
+            "rmse": 104.87049090901044
+          }
+        },
+        "feature_importance": {
+          "day_of_week": 0.032872,
+          "hour": 0.257935,
+          "network": 0.692024,
+          "network_rolling_avg_1h": 0.014885,
+          "network_rolling_std_1h": 0.002284
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 46.67,
+        "mae": 41.916135469335714,
+        "mase": 0.7171291598863747,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 78.60081551415362,
+        "r2": 0.8878261352181921,
+        "rmse": 52.17670135158886,
+        "rolling_mae": 91.11906344424168,
+        "seasonal_naive_mae": 79.84405727200004,
+        "target_unit": "Mbps"
+      },
+      "seed": 5,
+      "target": "network"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 0.013062942155900557,
+            "mase": 1.0838095728623753,
+            "r2": -0.07573551474158369,
+            "rmse": 0.016357490927037692
+          },
+          "rolling_mean": {
+            "mae": 0.011352213222178352,
+            "mase": 0.9418733709858886,
+            "r2": 0.2058563886104714,
+            "rmse": 0.014054437156088012
+          },
+          "seasonal_naive": {
+            "mae": 0.013478760038439345,
+            "mase": 1.1183092587895103,
+            "r2": -0.17002658681949678,
+            "rmse": 0.017059323303017015
+          }
+        },
+        "feature_importance": {
+          "cost_usd": 0.021107,
+          "cpu": 0.68995,
+          "day_of_week": 0.043803,
+          "hour": 0.207442,
+          "memory": 0.037698
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 31.45,
+        "mae": 0.008954971777628334,
+        "mase": 0.7429784210536371,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 0.013062942155900557,
+        "r2": 0.48914993072381996,
+        "rmse": 0.011272251319258303,
+        "rolling_mae": 0.011352213222178352,
+        "seasonal_naive_mae": 0.013478760038439345,
+        "target_unit": "USD/hour"
+      },
+      "seed": 5,
+      "target": "cost"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 7.362260814555078,
+            "mase": 1.2093126972075467,
+            "r2": 0.7374937903720025,
+            "rmse": 9.205297671759919
+          },
+          "rolling_mean": {
+            "mae": 7.8035127954039245,
+            "mase": 1.2817920125360054,
+            "r2": 0.6979419082857736,
+            "rmse": 9.874458375650583
+          },
+          "seasonal_naive": {
+            "mae": 5.556620514187648,
+            "mase": 0.9127212293384556,
+            "r2": 0.851763948617267,
+            "rmse": 6.917433061618429
+          }
+        },
+        "feature_importance": {
+          "carbon_intensity_gco2_per_kwh": 0.824118,
+          "cpu": 0.005299,
+          "day_of_week": 0.000284,
+          "hour": 0.170299
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 45.6,
+        "mae": 4.005027790415702,
+        "mase": 0.657859193203751,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 7.362260814555078,
+        "r2": 0.9205267089323557,
+        "rmse": 5.064990617974715,
+        "rolling_mae": 7.8035127954039245,
+        "seasonal_naive_mae": 5.556620514187648,
+        "target_unit": "gCO2/hour (synthetic proxy)"
+      },
+      "seed": 5,
+      "target": "carbon"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 6.310070405649905,
+            "mase": 1.3461727422869043,
+            "r2": 0.6017430362056748,
+            "rmse": 7.873731436451412
+          },
+          "rolling_mean": {
+            "mae": 7.024605364115116,
+            "mase": 1.498609628511774,
+            "r2": 0.5381954877191163,
+            "rmse": 8.478675113321554
+          },
+          "seasonal_naive": {
+            "mae": 7.2582522707151025,
+            "mase": 1.5484552049894837,
+            "r2": 0.3975565687569127,
+            "rmse": 9.68405048635801
+          }
+        },
+        "feature_importance": {
+          "cpu": 0.677161,
+          "cpu_rolling_avg_1h": 0.057041,
+          "cpu_rolling_std_1h": 0.002631,
+          "day_of_week": 0.038491,
+          "hour": 0.224676
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 40.0,
+        "mae": 3.7862600475255337,
+        "mase": 0.8077501110962376,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 6.310070405649905,
+        "r2": 0.855983916385431,
+        "rmse": 4.734830172346953,
+        "rolling_mae": 7.024605364115116,
+        "seasonal_naive_mae": 7.2582522707151025,
+        "target_unit": "percentage points"
+      },
+      "seed": 6,
+      "target": "cpu"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 4.092626368360174,
+            "mase": 1.1829856658765285,
+            "r2": 0.28665009464200886,
+            "rmse": 5.1393941783239026
+          },
+          "rolling_mean": {
+            "mae": 4.061940977601308,
+            "mase": 1.1741159635992346,
+            "r2": 0.326942954046443,
+            "rmse": 4.992137764796845
+          },
+          "seasonal_naive": {
+            "mae": 3.466015907008764,
+            "mase": 1.001862072577684,
+            "r2": 0.4890153591700319,
+            "rmse": 4.349752510181978
+          }
+        },
+        "feature_importance": {
+          "day_of_week": 0.000966,
+          "hour": 0.358712,
+          "memory": 0.470132,
+          "memory_rolling_avg_1h": 0.163999,
+          "memory_rolling_std_1h": 0.006191
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 26.06,
+        "mae": 3.025886944039197,
+        "mase": 0.8746415038115399,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 4.092626368360174,
+        "r2": 0.6170987365897762,
+        "rmse": 3.765338491409079,
+        "rolling_mae": 4.061940977601308,
+        "seasonal_naive_mae": 3.466015907008764,
+        "target_unit": "percentage points"
+      },
+      "seed": 6,
+      "target": "memory"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 81.54711116881445,
+            "mase": 1.3972103110658995,
+            "r2": 0.5852369276825358,
+            "rmse": 100.58964234484338
+          },
+          "rolling_mean": {
+            "mae": 91.88339766236943,
+            "mase": 1.5743099760317034,
+            "r2": 0.49463167825002774,
+            "rmse": 111.03431822430913
+          },
+          "seasonal_naive": {
+            "mae": 82.46370580868181,
+            "mase": 1.412915042521551,
+            "r2": 0.5150605164771478,
+            "rmse": 108.76696126483499
+          }
+        },
+        "feature_importance": {
+          "day_of_week": 0.037463,
+          "hour": 0.261454,
+          "network": 0.682217,
+          "network_rolling_avg_1h": 0.016262,
+          "network_rolling_std_1h": 0.002604
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 47.64,
+        "mae": 42.69585153745916,
+        "mase": 0.7315413526345774,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 81.54711116881445,
+        "r2": 0.8801540958397729,
+        "rmse": 54.07105218008989,
+        "rolling_mae": 91.88339766236943,
+        "seasonal_naive_mae": 82.46370580868181,
+        "target_unit": "Mbps"
+      },
+      "seed": 6,
+      "target": "network"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 0.013174888087394416,
+            "mase": 1.1039288104840632,
+            "r2": -0.08933112276061062,
+            "rmse": 0.01641443619202244
+          },
+          "rolling_mean": {
+            "mae": 0.011229350737407686,
+            "mase": 0.9409115067865772,
+            "r2": 0.20782244402099703,
+            "rmse": 0.013997719325154796
+          },
+          "seasonal_naive": {
+            "mae": 0.013488374858355835,
+            "mase": 1.130195984510463,
+            "r2": -0.17589430265439776,
+            "rmse": 0.01705415309061744
+          }
+        },
+        "feature_importance": {
+          "cost_usd": 0.01568,
+          "cpu": 0.706103,
+          "day_of_week": 0.034547,
+          "hour": 0.215823,
+          "memory": 0.027846
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 31.51,
+        "mae": 0.009022874479951759,
+        "mase": 0.7560300342384203,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 0.013174888087394416,
+        "r2": 0.4758710225893782,
+        "rmse": 0.011385840605878305,
+        "rolling_mae": 0.011229350737407686,
+        "seasonal_naive_mae": 0.013488374858355835,
+        "target_unit": "USD/hour"
+      },
+      "seed": 6,
+      "target": "cost"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 7.5260189030742755,
+            "mase": 1.2337832277529643,
+            "r2": 0.7238662905250985,
+            "rmse": 9.496699378166841
+          },
+          "rolling_mean": {
+            "mae": 7.976017107812497,
+            "mase": 1.3075540014748015,
+            "r2": 0.6863146657542818,
+            "rmse": 10.121854362290458
+          },
+          "seasonal_naive": {
+            "mae": 5.872055811478323,
+            "mase": 0.9626396194237379,
+            "r2": 0.8348096125560993,
+            "rmse": 7.345229382242721
+          }
+        },
+        "feature_importance": {
+          "carbon_intensity_gco2_per_kwh": 0.812167,
+          "cpu": 0.005172,
+          "day_of_week": 0.000612,
+          "hour": 0.182049
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 46.09,
+        "mae": 4.057011925301943,
+        "mase": 0.6650891171940362,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 7.5260189030742755,
+        "r2": 0.9207376964410217,
+        "rmse": 5.087990852500495,
+        "rolling_mae": 7.976017107812497,
+        "seasonal_naive_mae": 5.872055811478323,
+        "target_unit": "gCO2/hour (synthetic proxy)"
+      },
+      "seed": 6,
+      "target": "carbon"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 6.322168169143435,
+            "mase": 1.366927614161386,
+            "r2": 0.6084598895736171,
+            "rmse": 7.854348928455494
+          },
+          "rolling_mean": {
+            "mae": 7.095903462498728,
+            "mase": 1.534218345796876,
+            "r2": 0.5389050663036712,
+            "rmse": 8.52348569398948
+          },
+          "seasonal_naive": {
+            "mae": 7.102012386841208,
+            "mase": 1.5355391675708545,
+            "r2": 0.4402434863600968,
+            "rmse": 9.391211887360567
+          }
+        },
+        "feature_importance": {
+          "cpu": 0.690578,
+          "cpu_rolling_avg_1h": 0.039216,
+          "cpu_rolling_std_1h": 0.00274,
+          "day_of_week": 0.042601,
+          "hour": 0.224865
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 39.65,
+        "mae": 3.8152615835070955,
+        "mase": 0.8249047279695394,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 6.322168169143435,
+        "r2": 0.8588746071525164,
+        "rmse": 4.7154662767493125,
+        "rolling_mae": 7.095903462498728,
+        "seasonal_naive_mae": 7.102012386841208,
+        "target_unit": "percentage points"
+      },
+      "seed": 7,
+      "target": "cpu"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 4.16073069184701,
+            "mase": 1.2130096062268545,
+            "r2": 0.2980937232026585,
+            "rmse": 5.174145142982502
+          },
+          "rolling_mean": {
+            "mae": 4.18522064576094,
+            "mase": 1.2201493495925717,
+            "r2": 0.3212228082062172,
+            "rmse": 5.088182319423861
+          },
+          "seasonal_naive": {
+            "mae": 3.464697133779571,
+            "mase": 1.0100896254055856,
+            "r2": 0.5183130385473969,
+            "rmse": 4.286289393210232
+          }
+        },
+        "feature_importance": {
+          "day_of_week": 0.001549,
+          "hour": 0.335679,
+          "memory": 0.527585,
+          "memory_rolling_avg_1h": 0.126487,
+          "memory_rolling_std_1h": 0.0087
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 29.25,
+        "mae": 2.9435776632445774,
+        "mase": 0.8581636848515741,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 4.16073069184701,
+        "r2": 0.6352177675722352,
+        "rmse": 3.7300605569415426,
+        "rolling_mae": 4.18522064576094,
+        "seasonal_naive_mae": 3.464697133779571,
+        "target_unit": "percentage points"
+      },
+      "seed": 7,
+      "target": "memory"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 80.1353173025951,
+            "mase": 1.3743716711977174,
+            "r2": 0.5958286700318682,
+            "rmse": 99.26292558144847
+          },
+          "rolling_mean": {
+            "mae": 91.83149813732103,
+            "mase": 1.5749686132395557,
+            "r2": 0.49927568028011116,
+            "rmse": 110.48508697782724
+          },
+          "seasonal_naive": {
+            "mae": 78.29048232956994,
+            "mase": 1.3427315777868878,
+            "r2": 0.5633150344576152,
+            "rmse": 103.17831694098753
+          }
+        },
+        "feature_importance": {
+          "day_of_week": 0.04065,
+          "hour": 0.261455,
+          "network": 0.681077,
+          "network_rolling_avg_1h": 0.01464,
+          "network_rolling_std_1h": 0.002178
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 47.12,
+        "mae": 42.375474554137156,
+        "mase": 0.7267663464892751,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 80.1353173025951,
+        "r2": 0.885003972073619,
+        "rmse": 52.94753415081375,
+        "rolling_mae": 91.83149813732103,
+        "seasonal_naive_mae": 78.29048232956994,
+        "target_unit": "Mbps"
+      },
+      "seed": 7,
+      "target": "network"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 0.012556443168596982,
+            "mase": 1.033044736084452,
+            "r2": 0.024886002533170304,
+            "rmse": 0.01560000921103674
+          },
+          "rolling_mean": {
+            "mae": 0.011225913162415406,
+            "mase": 0.9235792608194631,
+            "r2": 0.23473885324039157,
+            "rmse": 0.013819807433313713
+          },
+          "seasonal_naive": {
+            "mae": 0.013453590421207435,
+            "mase": 1.1068549094239624,
+            "r2": -0.14192001606791704,
+            "rmse": 0.016881654285008794
+          }
+        },
+        "feature_importance": {
+          "cost_usd": 0.014959,
+          "cpu": 0.711871,
+          "day_of_week": 0.032872,
+          "hour": 0.206417,
+          "memory": 0.033882
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 31.43,
+        "mae": 0.008610086806787771,
+        "mase": 0.7083697774563456,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 0.012556443168596982,
+        "r2": 0.526932848218957,
+        "rmse": 0.010865721164991057,
+        "rolling_mae": 0.011225913162415406,
+        "seasonal_naive_mae": 0.013453590421207435,
+        "target_unit": "USD/hour"
+      },
+      "seed": 7,
+      "target": "cost"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 7.118470305994549,
+            "mase": 1.1756591626348574,
+            "r2": 0.7419356613676338,
+            "rmse": 9.037189900893521
+          },
+          "rolling_mean": {
+            "mae": 7.743064074867202,
+            "mase": 1.2788146659571655,
+            "r2": 0.6965236055193736,
+            "rmse": 9.800130727498221
+          },
+          "seasonal_naive": {
+            "mae": 5.345528398296595,
+            "mase": 0.8828468997461373,
+            "r2": 0.8520599538109339,
+            "rmse": 6.842460296335706
+          }
+        },
+        "feature_importance": {
+          "carbon_intensity_gco2_per_kwh": 0.828595,
+          "cpu": 0.004028,
+          "day_of_week": 0.000686,
+          "hour": 0.166691
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 45.68,
+        "mae": 3.8668704486643484,
+        "mase": 0.6386374429160517,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 7.118470305994549,
+        "r2": 0.9250510868021914,
+        "rmse": 4.870259262159079,
+        "rolling_mae": 7.743064074867202,
+        "seasonal_naive_mae": 5.345528398296595,
+        "target_unit": "gCO2/hour (synthetic proxy)"
+      },
+      "seed": 7,
+      "target": "carbon"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 6.509821146985067,
+            "mase": 1.35658948943085,
+            "r2": 0.5954028345163301,
+            "rmse": 8.021386484124864
+          },
+          "rolling_mean": {
+            "mae": 7.192509545994341,
+            "mase": 1.4988557492468015,
+            "r2": 0.5353381043533938,
+            "rmse": 8.596200843371248
+          },
+          "seasonal_naive": {
+            "mae": 7.096196614374691,
+            "mase": 1.4787849811286942,
+            "r2": 0.41763039701398785,
+            "rmse": 9.623595786194302
+          }
+        },
+        "feature_importance": {
+          "cpu": 0.695696,
+          "cpu_rolling_avg_1h": 0.033918,
+          "cpu_rolling_std_1h": 0.001841,
+          "day_of_week": 0.043776,
+          "hour": 0.224769
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 41.39,
+        "mae": 3.8154384476688006,
+        "mase": 0.7951038252525627,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 6.509821146985067,
+        "r2": 0.8556105775918988,
+        "rmse": 4.791877569933658,
+        "rolling_mae": 7.192509545994341,
+        "seasonal_naive_mae": 7.096196614374691,
+        "target_unit": "percentage points"
+      },
+      "seed": 8,
+      "target": "cpu"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 4.23403626943927,
+            "mase": 1.282564348600281,
+            "r2": 0.2535583555982559,
+            "rmse": 5.289946893341635
+          },
+          "rolling_mean": {
+            "mae": 4.19307403790516,
+            "mase": 1.2701561653771087,
+            "r2": 0.3037142800287067,
+            "rmse": 5.10913202963515
+          },
+          "seasonal_naive": {
+            "mae": 3.468568520696536,
+            "mase": 1.0506906512427554,
+            "r2": 0.4962829120499065,
+            "rmse": 4.345569735175496
+          }
+        },
+        "feature_importance": {
+          "day_of_week": 0.001015,
+          "hour": 0.346205,
+          "memory": 0.51355,
+          "memory_rolling_avg_1h": 0.131628,
+          "memory_rolling_std_1h": 0.007601
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 28.04,
+        "mae": 3.046652765673093,
+        "mase": 0.9228849190595725,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 4.23403626943927,
+        "r2": 0.6111060065561402,
+        "rmse": 3.8182907847966847,
+        "rolling_mae": 4.19307403790516,
+        "seasonal_naive_mae": 3.468568520696536,
+        "target_unit": "percentage points"
+      },
+      "seed": 8,
+      "target": "memory"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 79.23477755123767,
+            "mase": 1.3589948644560876,
+            "r2": 0.599561299046697,
+            "rmse": 98.72170564066866
+          },
+          "rolling_mean": {
+            "mae": 90.92380909821719,
+            "mase": 1.5594792266736506,
+            "r2": 0.5069079487004129,
+            "rmse": 109.54905337154054
+          },
+          "seasonal_naive": {
+            "mae": 80.98575901477129,
+            "mase": 1.3890268136864774,
+            "r2": 0.5370071590466718,
+            "rmse": 106.1528762794283
+          }
+        },
+        "feature_importance": {
+          "day_of_week": 0.036883,
+          "hour": 0.256375,
+          "network": 0.690475,
+          "network_rolling_avg_1h": 0.014059,
+          "network_rolling_std_1h": 0.002208
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 47.96,
+        "mae": 41.23403733559945,
+        "mase": 0.7072253713798042,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 79.23477755123767,
+        "r2": 0.8873051976932437,
+        "rmse": 52.3716879203947,
+        "rolling_mae": 90.92380909821719,
+        "seasonal_naive_mae": 80.98575901477129,
+        "target_unit": "Mbps"
+      },
+      "seed": 8,
+      "target": "network"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 0.012792871700287332,
+            "mase": 1.0338373489978998,
+            "r2": -0.03993777902063944,
+            "rmse": 0.015807106016402634
+          },
+          "rolling_mean": {
+            "mae": 0.010850517741747683,
+            "mase": 0.8768688344721811,
+            "r2": 0.22677797607968853,
+            "rmse": 0.013630155047240255
+          },
+          "seasonal_naive": {
+            "mae": 0.013382633436934133,
+            "mase": 1.0814980873090352,
+            "r2": -0.18360641785592224,
+            "rmse": 0.01686367966488106
+          }
+        },
+        "feature_importance": {
+          "cost_usd": 0.02112,
+          "cpu": 0.678329,
+          "day_of_week": 0.039188,
+          "hour": 0.229308,
+          "memory": 0.032055
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 29.81,
+        "mae": 0.008979383489691906,
+        "mase": 0.7256558371026331,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 0.012792871700287332,
+        "r2": 0.49954881295930254,
+        "rmse": 0.010965528048675222,
+        "rolling_mae": 0.010850517741747683,
+        "seasonal_naive_mae": 0.013382633436934133,
+        "target_unit": "USD/hour"
+      },
+      "seed": 8,
+      "target": "cost"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 7.508096263992645,
+            "mase": 1.2410555014490692,
+            "r2": 0.7334836082553222,
+            "rmse": 9.287888970262069
+          },
+          "rolling_mean": {
+            "mae": 7.850215477047243,
+            "mase": 1.2976063122783177,
+            "r2": 0.6937297506300818,
+            "rmse": 9.956517438169532
+          },
+          "seasonal_naive": {
+            "mae": 5.7074326104241395,
+            "mase": 0.9434136685602357,
+            "r2": 0.8431085114549147,
+            "rmse": 7.126146467512903
+          }
+        },
+        "feature_importance": {
+          "carbon_intensity_gco2_per_kwh": 0.809915,
+          "cpu": 0.006462,
+          "day_of_week": 0.000542,
+          "hour": 0.183081
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 46.65,
+        "mae": 4.005416188748626,
+        "mase": 0.6620777920069187,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 7.508096263992645,
+        "r2": 0.9212468500583001,
+        "rmse": 5.048809907841877,
+        "rolling_mae": 7.850215477047243,
+        "seasonal_naive_mae": 5.7074326104241395,
+        "target_unit": "gCO2/hour (synthetic proxy)"
+      },
+      "seed": 8,
+      "target": "carbon"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 6.5245538328717725,
+            "mase": 1.3816725278692152,
+            "r2": 0.5887289184228439,
+            "rmse": 8.141826941857417
+          },
+          "rolling_mean": {
+            "mae": 7.32999586474221,
+            "mase": 1.5522370073313643,
+            "r2": 0.5188081362453314,
+            "rmse": 8.806775348789628
+          },
+          "seasonal_naive": {
+            "mae": 6.9687121424969325,
+            "mase": 1.4757297385465316,
+            "r2": 0.45786716166915453,
+            "rmse": 9.347826381185978
+          }
+        },
+        "feature_importance": {
+          "cpu": 0.671676,
+          "cpu_rolling_avg_1h": 0.05676,
+          "cpu_rolling_std_1h": 0.003275,
+          "day_of_week": 0.039061,
+          "hour": 0.229228
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 42.08,
+        "mae": 3.779251539081567,
+        "mase": 0.8003134254404844,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 6.5245538328717725,
+        "r2": 0.8567000667999674,
+        "rmse": 4.805966888739022,
+        "rolling_mae": 7.32999586474221,
+        "seasonal_naive_mae": 6.9687121424969325,
+        "target_unit": "percentage points"
+      },
+      "seed": 9,
+      "target": "cpu"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 4.087987437610311,
+            "mase": 1.1918537484816456,
+            "r2": 0.32356146457854595,
+            "rmse": 5.027015719890613
+          },
+          "rolling_mean": {
+            "mae": 4.0982535937623705,
+            "mase": 1.1948468488468176,
+            "r2": 0.32767719937761175,
+            "rmse": 5.011699153786227
+          },
+          "seasonal_naive": {
+            "mae": 3.538439076933691,
+            "mase": 1.0316327880113632,
+            "r2": 0.49300589259509486,
+            "rmse": 4.352086603014554
+          }
+        },
+        "feature_importance": {
+          "day_of_week": 0.001961,
+          "hour": 0.344445,
+          "memory": 0.501309,
+          "memory_rolling_avg_1h": 0.145885,
+          "memory_rolling_std_1h": 0.006401
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 26.36,
+        "mae": 3.0102352187007457,
+        "mase": 0.8776348225074841,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 4.087987437610311,
+        "r2": 0.6207318216272468,
+        "rmse": 3.7641704056003493,
+        "rolling_mae": 4.0982535937623705,
+        "seasonal_naive_mae": 3.538439076933691,
+        "target_unit": "percentage points"
+      },
+      "seed": 9,
+      "target": "memory"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 82.70354005792427,
+            "mase": 1.4401423181984554,
+            "r2": 0.5786142539435535,
+            "rmse": 100.88551516628264
+          },
+          "rolling_mean": {
+            "mae": 91.72626072071982,
+            "mase": 1.597257743277898,
+            "r2": 0.4962852927601953,
+            "rmse": 110.30144737041222
+          },
+          "seasonal_naive": {
+            "mae": 82.49574470709564,
+            "mase": 1.4365239134960255,
+            "r2": 0.5268342423619505,
+            "rmse": 106.90439239113378
+          }
+        },
+        "feature_importance": {
+          "day_of_week": 0.040824,
+          "hour": 0.253207,
+          "network": 0.688932,
+          "network_rolling_avg_1h": 0.015421,
+          "network_rolling_std_1h": 0.001616
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 45.69,
+        "mae": 44.914686815139326,
+        "mase": 0.7821133308901772,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 82.70354005792427,
+        "r2": 0.8714800022033984,
+        "rmse": 55.7152713874702,
+        "rolling_mae": 91.72626072071982,
+        "seasonal_naive_mae": 82.49574470709564,
+        "target_unit": "Mbps"
+      },
+      "seed": 9,
+      "target": "network"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 0.01306332749608943,
+            "mase": 1.0713903116038115,
+            "r2": -0.08171914119980017,
+            "rmse": 0.0164727602703979
+          },
+          "rolling_mean": {
+            "mae": 0.011199225211312388,
+            "mase": 0.9185057476711903,
+            "r2": 0.21599119392215993,
+            "rmse": 0.014023925345464497
+          },
+          "seasonal_naive": {
+            "mae": 0.013842063578575248,
+            "mase": 1.1352584412454647,
+            "r2": -0.17810498926864238,
+            "rmse": 0.01719099913301592
+          }
+        },
+        "feature_importance": {
+          "cost_usd": 0.018475,
+          "cpu": 0.677747,
+          "day_of_week": 0.047528,
+          "hour": 0.224228,
+          "memory": 0.032021
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 30.4,
+        "mae": 0.009092006267475809,
+        "mase": 0.7456819428993688,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 0.01306332749608943,
+        "r2": 0.48553562602681133,
+        "rmse": 0.011360220830948519,
+        "rolling_mae": 0.011199225211312388,
+        "seasonal_naive_mae": 0.013842063578575248,
+        "target_unit": "USD/hour"
+      },
+      "seed": 9,
+      "target": "cost"
+    },
+    {
+      "metrics": {
+        "baseline_metrics": {
+          "persistence": {
+            "mae": 7.2418996867896,
+            "mase": 1.1929997280556885,
+            "r2": 0.7382677801158986,
+            "rmse": 9.065762806504766
+          },
+          "rolling_mean": {
+            "mae": 7.780146814075632,
+            "mase": 1.2816682686667022,
+            "r2": 0.6944423327557935,
+            "rmse": 9.795403955649274
+          },
+          "seasonal_naive": {
+            "mae": 5.571873972262959,
+            "mase": 0.9178868005857539,
+            "r2": 0.848374567830507,
+            "rmse": 6.9002016662375745
+          }
+        },
+        "feature_importance": {
+          "carbon_intensity_gco2_per_kwh": 0.813975,
+          "cpu": 0.004147,
+          "day_of_week": 0.000543,
+          "hour": 0.181335
+        },
+        "forecast_horizon_minutes": 60,
+        "improvement_pct": 45.57,
+        "mae": 3.9419120396705125,
+        "mase": 0.6493738100135319,
+        "n_purged": 4,
+        "n_test": 1152,
+        "n_train": 4600,
+        "naive_mae": 7.2418996867896,
+        "r2": 0.9230504511935715,
+        "rmse": 4.915625592569361,
+        "rolling_mae": 7.780146814075632,
+        "seasonal_naive_mae": 5.571873972262959,
+        "target_unit": "gCO2/hour (synthetic proxy)"
+      },
+      "seed": 9,
+      "target": "carbon"
+    }
+  ],
+  "schema_version": 1,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "summary": {
+    "carbon": {
+      "mae": {
+        "max": 4.110051804740634,
+        "mean": 4.025878150412988,
+        "min": 3.8668704486643484,
+        "n": 10,
+        "sd": 0.075341348663178
+      },
+      "mase": {
+        "max": 0.6683896501680608,
+        "mean": 0.6577303703491022,
+        "min": 0.6386374429160517,
+        "n": 10,
+        "sd": 0.008500011452160975
+      },
+      "persistence_mae": {
+        "max": 7.596813818027282,
+        "mean": 7.4243929161237165,
+        "min": 7.118470305994549,
+        "n": 10,
+        "sd": 0.14686416207263853
+      },
+      "r2": {
+        "max": 0.9250510868021914,
+        "mean": 0.9206627989113251,
+        "min": 0.915222300211378,
+        "n": 10,
+        "sd": 0.0031655815717835465
+      },
+      "rmse": {
+        "max": 5.1488313690446645,
+        "mean": 5.04546664443119,
+        "min": 4.870259262159079,
+        "n": 10,
+        "sd": 0.090503375767783
+      },
+      "rolling_mean_mae": {
+        "max": 8.01008704902677,
+        "mean": 7.881685528691899,
+        "min": 7.743064074867202,
+        "n": 10,
+        "sd": 0.0902205008091064
+      },
+      "seasonal_naive_mae": {
+        "max": 5.872055811478323,
+        "mean": 5.64996225494225,
+        "min": 5.345528398296595,
+        "n": 10,
+        "sd": 0.14655500888048154
+      }
+    },
+    "cost": {
+      "mae": {
+        "max": 0.009092006267475809,
+        "mean": 0.008921475332272399,
+        "min": 0.008610086806787771,
+        "n": 10,
+        "sd": 0.00013490734716152587
+      },
+      "mase": {
+        "max": 0.7560300342384203,
+        "mean": 0.7336165268092054,
+        "min": 0.7083697774563456,
+        "n": 10,
+        "sd": 0.01315065517982601
+      },
+      "persistence_mae": {
+        "max": 0.013174888087394416,
+        "mean": 0.012852198157336774,
+        "min": 0.012556443168596982,
+        "n": 10,
+        "sd": 0.00021508765651589065
+      },
+      "r2": {
+        "max": 0.526932848218957,
+        "mean": 0.4956058403246539,
+        "min": 0.4758710225893782,
+        "n": 10,
+        "sd": 0.015432962136872654
+      },
+      "rmse": {
+        "max": 0.011405276592680431,
+        "mean": 0.011194846282210832,
+        "min": 0.010865721164991057,
+        "n": 10,
+        "sd": 0.0001774062783460395
+      },
+      "rolling_mean_mae": {
+        "max": 0.011352213222178352,
+        "mean": 0.011121197786360514,
+        "min": 0.010844747715998455,
+        "n": 10,
+        "sd": 0.0001813674344092947
+      },
+      "seasonal_naive_mae": {
+        "max": 0.013842063578575248,
+        "mean": 0.013431649508427259,
+        "min": 0.012966828422187406,
+        "n": 10,
+        "sd": 0.0002596524148103353
+      }
+    },
+    "cpu": {
+      "mae": {
+        "max": 3.821535730930001,
+        "mean": 3.763026594141011,
+        "min": 3.6795050928379314,
+        "n": 10,
+        "sd": 0.05152626665758663
+      },
+      "mase": {
+        "max": 0.8249047279695394,
+        "mean": 0.8025951047114447,
+        "min": 0.7950405301141077,
+        "n": 10,
+        "sd": 0.00928877117460571
+      },
+      "persistence_mae": {
+        "max": 6.5245538328717725,
+        "mean": 6.3810361598240934,
+        "min": 6.2735593974521935,
+        "n": 10,
+        "sd": 0.08367901123469139
+      },
+      "r2": {
+        "max": 0.8642704750406873,
+        "mean": 0.8587657934281309,
+        "min": 0.8545513297793937,
+        "n": 10,
+        "sd": 0.0030933831122548984
+      },
+      "rmse": {
+        "max": 4.805966888739022,
+        "mean": 4.7181525917251745,
+        "min": 4.64048525716354,
+        "n": 10,
+        "sd": 0.05913924980648816
+      },
+      "rolling_mean_mae": {
+        "max": 7.32999586474221,
+        "mean": 7.122141515124308,
+        "min": 7.024605364115116,
+        "n": 10,
+        "sd": 0.09660922469926153
+      },
+      "seasonal_naive_mae": {
+        "max": 7.357219585908401,
+        "mean": 7.145592248393831,
+        "min": 6.9687121424969325,
+        "n": 10,
+        "sd": 0.12551612127705314
+      }
+    },
+    "memory": {
+      "mae": {
+        "max": 3.046652765673093,
+        "mean": 2.97200476537453,
+        "min": 2.854091686371518,
+        "n": 10,
+        "sd": 0.06254976696138391
+      },
+      "mase": {
+        "max": 0.9228849190595725,
+        "mean": 0.8697670887227333,
+        "min": 0.8350843000474901,
+        "n": 10,
+        "sd": 0.02661013602170896
+      },
+      "persistence_mae": {
+        "max": 4.23403626943927,
+        "mean": 4.066188417946838,
+        "min": 3.929983047486922,
+        "n": 10,
+        "sd": 0.10116182112225611
+      },
+      "r2": {
+        "max": 0.6495976707059554,
+        "mean": 0.627421344540592,
+        "min": 0.6111060065561402,
+        "n": 10,
+        "sd": 0.011437770552095711
+      },
+      "rmse": {
+        "max": 3.8182907847966847,
+        "mean": 3.715562807681632,
+        "min": 3.577129113767317,
+        "n": 10,
+        "sd": 0.07190076214557956
+      },
+      "rolling_mean_mae": {
+        "max": 4.19307403790516,
+        "mean": 4.099189803260655,
+        "min": 3.983464776611459,
+        "n": 10,
+        "sd": 0.07525999277049668
+      },
+      "seasonal_naive_mae": {
+        "max": 3.538439076933691,
+        "mean": 3.414328267664468,
+        "min": 3.294442713902555,
+        "n": 10,
+        "sd": 0.07615213629240981
+      }
+    },
+    "network": {
+      "mae": {
+        "max": 44.914686815139326,
+        "mean": 42.422258665841134,
+        "min": 41.23403733559945,
+        "n": 10,
+        "sd": 1.0010268064461665
+      },
+      "mase": {
+        "max": 0.7821133308901772,
+        "mean": 0.7267304817016187,
+        "min": 0.7041597750393438,
+        "n": 10,
+        "sd": 0.02139492293121129
+      },
+      "persistence_mae": {
+        "max": 82.70354005792427,
+        "mean": 80.28262204176369,
+        "min": 78.60081551415362,
+        "n": 10,
+        "sd": 1.224260420848079
+      },
+      "r2": {
+        "max": 0.8880634287391265,
+        "mean": 0.8831256880977811,
+        "min": 0.8714800022033984,
+        "n": 10,
+        "sd": 0.005148472109248354
+      },
+      "rmse": {
+        "max": 55.7152713874702,
+        "mean": 53.238057112812285,
+        "min": 52.00869319484096,
+        "n": 10,
+        "sd": 1.1318167735964748
+      },
+      "rolling_mean_mae": {
+        "max": 92.41953340983306,
+        "mean": 91.62789335162228,
+        "min": 90.81056892074022,
+        "n": 10,
+        "sd": 0.6090981197029437
+      },
+      "seasonal_naive_mae": {
+        "max": 82.49574470709564,
+        "mean": 80.66580319943982,
+        "min": 78.29048232956994,
+        "n": 10,
+        "sd": 1.572944079562408
+      }
+    }
+  },
+  "summary_is_descriptive_only": true,
+  "summary_note": "Seed variation measures sensitivity to synthetic noise, not variation across independent cloud workloads.",
+  "test_fraction": 0.2
+}

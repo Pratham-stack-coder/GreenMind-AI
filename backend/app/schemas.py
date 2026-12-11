@@ -81,7 +81,6 @@ class MetricForecast(BaseModel):
     predicted: float
     delta_pct: float
     anomaly: bool = False
-    confidence: float = 0.9
 
 
 class PredictResponse(BaseModel):

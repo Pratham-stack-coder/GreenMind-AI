@@ -112,7 +112,7 @@ def test_multi_predictor_instance():
         assert isinstance(preds[target], float)
         assert preds[target] > 0
 
-    # Test 60-minute forecast (12 x 5-minute steps)
+    # First point matches the trained one-hour horizon; later points are marked extrapolations.
     forecasts = predictor.forecast_multi_step(
         current_metrics={
             "cpu": 55.0,
@@ -121,17 +121,22 @@ def test_multi_predictor_instance():
             "cost": 0.20,
             "carbon": 45.0,
         },
-        steps=12,
+        steps=2,
         current_hour=14,
         current_day=2,
     )
     for target in ["cpu", "memory", "network", "cost", "carbon"]:
         assert target in forecasts
-        assert len(forecasts[target]) == 12
+        assert len(forecasts[target]) == 2
         for point in forecasts[target]:
             assert "step" in point
             assert "predicted" in point
             assert "timestamp" in point
+            assert "forecast_type" in point
+        assert forecasts[target][0]["minutes_ahead"] == 60
+        assert forecasts[target][0]["forecast_type"] == "direct_one_hour"
+        assert forecasts[target][1]["minutes_ahead"] == 120
+        assert forecasts[target][1]["forecast_type"] == "recursive_extrapolation"
 
 
 def test_legacy_predictor_compatibility():
@@ -163,4 +168,26 @@ def test_temporal_persistence_baselines():
 
     seasonal = evaluate_seasonal(series, period=2)
     assert seasonal.mae > 0
+
+
+def test_horizon_aligned_baselines_share_forecast_origins():
+    from app.ml.baseline import horizon_aligned_baselines
+
+    series = np.arange(200, dtype=float)
+    origins = np.array([96, 100])
+    baselines = horizon_aligned_baselines(series, origins, horizon=4)
+    np.testing.assert_array_equal(baselines["persistence"], [96.0, 100.0])
+    np.testing.assert_allclose(baselines["rolling_mean"], [94.5, 98.5])
+    np.testing.assert_array_equal(baselines["seasonal_naive"], [4.0, 8.0])
+
+
+def test_chronological_split_purges_horizon_crossing_labels():
+    import pandas as pd
+    from app.ml.train import chronological_split
+
+    data = pd.DataFrame({"target": np.arange(100)})
+    train, test = chronological_split(data, test_frac=0.2, horizon=4)
+    assert len(train) == 76
+    assert len(test) == 20
+    assert train.index[-1] + 4 < test.index[0]
 
