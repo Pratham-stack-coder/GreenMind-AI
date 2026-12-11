@@ -1,0 +1,245 @@
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{placeins}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,allcolors=blue}
+\urlstyle{same}
+\setlength{\parskip}{0.3em}
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+
+\title{Evidence Boundaries in a Multi-Cloud Cost and Carbon Forecasting Prototype: A Reproducibility and Trace-Evaluation Case Study}
+
+\author{Vipin Kumar Jaiswal\thanks{Corresponding author.} \qquad Sunil Kumar Vishwakarma \qquad Pratham Gupta \\[0.4em]
+Rahul Jaiswal \qquad Raunit Bakshi}
+\date{}
+
+\maketitle
+
+\begin{abstract}
+Cloud operations prototypes combine telemetry, workload forecasts, cost estimates, and carbon-aware recommendations, but their apparent breadth can exceed the evidence behind them. We present a source-level reproducibility case study of GreenMind-AI, an open-source multi-cloud operations prototype. In the reviewed snapshot, we found a horizon-crossing train/test boundary, a rolling baseline misaligned with the one-hour forecast target, inconsistent carbon units, a five-minute recursive path based on one-hour models, and an uncalibrated confidence band. We corrected the temporal purge, aligned persistence, rolling, and seasonal baselines, standardized the synthetic carbon proxy to an hourly rate, versioned model artifacts, and removed unsupported uncertainty displays. Across ten 60-day synthetic generator seeds, the corrected models had lower mean absolute error than three aligned baselines for all five generated targets. We also evaluated one-hour VM request-arrival counts on a public 14-day Azure trace: on 268 held-out forecasts, gradient boosting achieved an MAE of 555.9 requests per 15-minute bin versus 613.0 for origin persistence. This trace result does not validate GreenMind-AI's CPU, memory, network, cost, or carbon heads; the dataset has no billing, energy, emissions, or geographic-region labels. The contribution is a reproducibility audit and bounded trace evaluation of one prototype, not a new forecasting or scheduling algorithm.
+\end{abstract}
+
+\noindent\textbf{Keywords:} cloud computing; carbon-aware computing; workload forecasting; reproducibility; software systems; sustainability
+
+\section{Introduction}
+
+Cloud operations tools combine observations and estimates to support decisions about capacity, cost, and sustainability. The distinction among those evidence types matters: a forecast evaluated on generated telemetry does not establish accuracy on production workloads, and an emissions proxy does not establish metered emissions. A valid evaluation must also align forecast origins, target timestamps, feature availability, units, and baselines.
+
+We study these issues through GreenMind-AI, an open-source prototype that integrates selected AWS, Azure, and Google Cloud telemetry paths with rule-based recommendations, synthetic-data forecasts, and cost/carbon estimates~\cite{greenmind}. Our scope is deliberately narrow. We do not claim a new optimization algorithm, measured emissions accounting, or cloud cost reduction. We ask whether corrected one-hour forecasts outperform aligned baselines on the synthetic generator and a public workload trace, whether the training labels, serving horizon, carbon units, and uncertainty display are consistent, and which measurements remain necessary to validate the original cost and carbon claims.
+
+Our case study found four material evidence gaps in the reviewed snapshot: horizon-crossing labels at the train/test boundary; a rolling comparator evaluated on adjacent test values rather than the model's one-hour target; a five-minute recursive runtime path built around one-hour models; and a carbon target/API unit mismatch. The application also rendered a synthetic confidence band without calibrated interval predictions. We implement corresponding corrections, report a ten-seed synthetic sensitivity analysis in Section~\ref{sec:synthetic-results}, and add a separately scoped Azure request-arrival evaluation in Section~\ref{sec:azure-results}. The latter is external workload evidence for one target only; neither evaluation measures cloud billing or emissions.
+
+The paper's contributions are: (1) a source-level, timestamp-based audit of the forecasting and carbon-evidence path in one open-source prototype; (2) a corrected synthetic evaluation with an explicit purge and horizon-aligned comparators; (3) a ten-seed descriptive comparison on the project's generator; and (4) a reproducible external evaluation of one-hour VM request arrivals on a public Azure trace, with its limits stated explicitly. This engineering case study does not establish that the findings generalize to other systems or validate the prototype's cost and carbon outputs.
+
+\section{Background and Related Work}
+
+Carbon-aware computing and workload shifting are established topics. Radovanovi\'c et al. describe a deployed datacenter carbon-intelligent compute-management system using demand forecasts and risk-aware optimization~\cite{radovanovic2023}. Sukprasert et al. quantify limits on temporal and spatial workload shifting across regions and workload classes, showing why feasible workload slack and resource constraints must be represented rather than assumed~\cite{sukprasert2024}. Piontek et al. study carbon-emission-aware scheduling for Kubernetes jobs~\cite{piontek2024}. GreenMind-AI's static intensity curves and threshold recommendations are not, by themselves, a novel carbon-aware scheduler relative to this work.
+
+Multi-cloud research also examines IoT service provisioning, energy-aware resource allocation, and virtual-machine placement as distinct resource-management problems~\cite{atre2026provisioning,atre2025energy,jaiswal2026placement}. Cloud orchestration work considers coordination of workloads, resources, services, and service-level requirements~\cite{tiwari2022orchestration}. These studies provide context for the prototype's operational setting; the present case study evaluates forecast consistency and bounded trace accuracy rather than reproducing or comparing their placement algorithms.
+
+Cloud workload forecasting has also studied probabilistic predictions and transfer learning across traces~\cite{rossi2025}. A point estimate from one model on one generated series cannot support comparative or uncertainty-calibration claims. Carbon accounting has separate observability limitations: cloud customers may lack granular facility energy, PUE, and embodied-emissions data~\cite{mytton2020}. Computational-footprint methods such as Green Algorithms make assumptions about power, duration, location, and infrastructure explicit~\cite{lannelongue2021}. Our case study follows the same evidence distinction: the system's carbon quantity is described as an estimate derived from assumed power and a static intensity curve.
+
+\section{System and Evidence Sources}
+
+The reviewed system combines a FastAPI backend, a React/TypeScript frontend, provider adapters, five separate gradient-boosted regressors, threshold-based recommendation agents, and a deterministic scenario calculator. Some provider telemetry reads are implemented; a broad live-account validation was not conducted. The optional AWS action path is gated by explicit confirmation and supports a limited allowlist. Azure and Google Cloud mutations are not implemented.
+
+The generator produces 60 days of 15-minute synthetic telemetry with designed daily patterns, trends, and noise. Cost derives from a fixed instance-price relationship; carbon uses an assumed 0.35 kW power draw and static regional intensity curve. Five independent regressors predict CPU, memory, network, cost, and carbon four samples (one hour) ahead. These labels are synthetic, not provider telemetry, billing records, or meter readings.
+
+The audit began from the public repository snapshot at commit \href{https://github.com/prathamforgelab/GreenMind-AI/tree/ef09d64}{ef09d64}. We inspected the generator, trainer, baseline functions, predictor, prediction API/schema, carbon page, relevant documentation, and Git history. We reran the corrected synthetic trainer, ten-seed sensitivity analysis, and the Azure trace pipeline. The trace comes from Microsoft's Azure Public Dataset release; its documentation specifies one logical zone, a 14-day period, relative fractional-day timestamps, VM request/resource fields, and a CC BY 4.0 license~\cite{azurePacking}. We did not connect cloud accounts, reconcile billing, measure energy, or perform live actions. The accompanying repository branch records the code and artifacts for these evaluations.
+
+\section{Audit Method}
+
+We traced one example from forecast origin through data generation, train/test splitting, model fitting, baseline scoring, runtime inference, API serialization, and user-facing display. For a target shifted by $h=4$ samples, a training origin $t$ is eligible only if its label timestamp $t+h$ precedes the first test forecast origin. Thus, four origins immediately before the 80/20 split must be purged. Test features at and after the split may use historical observations available at their forecast origin.
+
+For each test forecast origin, the model and all comparators use the same target timestamp. Origin persistence uses the value at the forecast origin. A four-sample rolling mean uses the latest observations available at that origin. A daily seasonal-naive comparator uses the observation at the same target time on the preceding day. We report a single run with seed 42 and a descriptive repeated-seed analysis over seeds 0--9.
+
+For the external trace task, we aggregate nonnegative relative VM request \texttt{starttime} values into 15-minute bins and forecast request count four bins ahead. We exclude negative timestamps because they denote requests already active before the collection window. The split is chronological over all targetable forecast origins (80/20); the four origins immediately before the test cutoff are purged. We use the shared estimator settings and aligned baselines from the synthetic protocol. Features are the arrival count at the origin, rolling mean and population standard deviation over up to four available bins, sine/cosine relative time-of-day, and normalized position in the trace. Calendar day-of-week is unavailable. Results are evaluated once on one contiguous held-out period; no significance test or cross-zone estimate is attempted.
+
+We separately compared the units and time bases of the generated carbon target, predictor input, runtime recurrence, and API field. The source audit is descriptive and covers one repository. It is not a systematic review, a security penetration test, a cloud-account experiment, or a user study.
+
+Figure~\ref{fig:evaluation} summarizes both evaluation tracks and their evidence boundary.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  flow/.style={draw=blue!55!black, fill=blue!4, rounded corners=2pt,
+    align=center, text width=5.65in, inner sep=5pt, font=\small},
+  boundary/.style={draw=black!65, dashed, rounded corners=2pt,
+    align=center, text width=5.65in, inner sep=6pt, font=\small},
+  link/.style={-{Stealth[length=2mm]}, thick, draw=blue!60!black},
+  node distance=3.5mm
+]
+\node[flow] (data) {\textbf{Two data tracks}\\60-day synthetic series (five targets); 14-day Azure trace (VM arrivals only)};
+\node[flow, below=of data] (split) {\textbf{Forecast protocol}\\One-hour horizon; chronological 80/20 split by forecast origin; purge four training origins};
+\node[flow, below=of split] (models) {\textbf{Aligned comparison}\\Gradient-boosted regressor vs. origin persistence, four-sample rolling mean, and prior-day seasonal naive};
+\node[flow, below=of models] (scores) {\textbf{Scoring}\\MAE, RMSE, $R^2$, and MASE; 10 synthetic noise seeds; one Azure holdout};
+\node[boundary, below=of scores, text width=5.65in] (limit) {\textbf{Evidence boundary:} synthetic five-target evaluation plus one-zone VM-arrival workload test. No billing, measured energy or emissions, cloud action, or operational outcome was evaluated.};
+\draw[link] (data) -- (split);
+\draw[link] (split) -- (models);
+\draw[link] (models) -- (scores);
+\draw[link] (scores) -- (limit);
+\end{tikzpicture}
+\caption{Evaluation workflow and evidence boundary. Synthetic seed variation does not represent independent workloads; the Azure result covers VM request arrivals only.}
+\label{fig:evaluation}
+\end{figure}
+\FloatBarrier
+
+\section{Findings and Corrections}
+
+\begin{table}[htbp]
+\caption{Source-level findings in the reviewed snapshot and corrections in the working revision.}
+\label{tab:findings}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.95in}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+Area & Finding at reviewed snapshot & Correction in working revision \\
+\midrule
+Temporal split & Labels were shifted four rows ahead, but the chronological split did not purge boundary origins; four training labels could fall in the test period. & Purge four origins and assert that the last training target timestamp precedes the first test origin. \\
+Baselines & The rolling baseline was calculated over adjacent test values, not at the one-hour forecast origins used by the regressor. & Score origin persistence, the preceding four-sample mean, and daily seasonal naive at the same test origins and target timestamps. \\
+Forecast horizon & The multi-step runtime path emitted five-minute steps from models trained for a one-hour target. & Emit one-hour intervals; identify the first point as the direct horizon and later recursively generated points as extrapolations. \\
+Carbon units & The generated carbon target was a 15-minute quantity while the prediction response described an hourly quantity; recursive code also reused emissions as grid intensity. & Generate a synthetic gCO$_2$/hour proxy, keep the grid-intensity input separate from the emissions estimate, and preserve estimated-source labels. \\
+Uncertainty & The interface displayed a constructed trajectory and confidence band without calibrated interval predictions. & Remove the fabricated band and report that forecast uncertainty is not calibrated. \\
+Artifact freshness & Model artifacts could be loaded without evidence that they matched the current training protocol. & Version model artifacts and require a matching evaluation manifest; retrain when the manifest is absent or stale. \\
+Claim presentation & The interface showed unsupported confidence, savings, scheduling, and scenario-impact claims. & Remove uncalibrated confidence displays and hardcoded demo comparisons; label static curves, estimates, heuristic scores, and fixed scenario arithmetic. Leave savings unquantified when billing and candidate-price inputs are absent. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The reviewed snapshot's stored synthetic metrics are not carried forward as corrected results. Earlier values used the unpurged split and the old carbon unit; the corrected metrics were regenerated under the protocol below. A fixed synthetic generator can show whether code executes and whether a model learns patterns generated by the same assumptions; it cannot show transfer to real workloads.
+
+The user interface now distinguishes a synthetic-trained forecast from estimated cost and carbon inputs, labels heuristic scores and fixed scenario arithmetic, and no longer reports pseudo-confidence values. Carbon values remain modelled estimates, not measurements. Recommendation savings remain unquantified when the available cost and workload inputs do not support an estimate. Feature importance remains a model diagnostic and is not treated as causal attribution.
+
+\section{Synthetic Forecast Results}
+\label{sec:synthetic-results}
+
+We generated 60 days of 15-minute synthetic telemetry per run and predicted four samples (60 minutes) ahead. Each chronological holdout used an 80/20 split by forecast origin, with the final four training origins purged. This yielded 4,600 training rows and 1,152 test rows per run. Five independent gradient-boosted regressors used 150 estimators, depth 3, learning rate 0.08, and random state 42. The software environment was Python 3.12.16, NumPy 2.1.1, pandas 2.2.3, scikit-learn 1.5.2, and joblib 1.4.2; the exact configuration is recorded in the evaluation manifest. The default serving run used generator seed 42; the tables report descriptive mean absolute error (MAE) means and sample standard deviations across ten generator seeds (0--9). Each baseline uses the same test origins and target timestamps as the model. The seeds vary the generator's noise and are not independent real-world workloads; we therefore make no inferential claim from them.
+
+
+
+Across the ten synthetic seeds, the model's mean MAE was lower than every aligned baseline for all five targets (Table~\ref{tab:synthetic-results}); this comparison applies only to the synthetic generator.
+
+\begin{table}[htbp]
+\caption{Mean absolute error (mean $\pm$ sample SD) across ten synthetic generator seeds. Lower values indicate lower error on this generator only.}
+\label{tab:synthetic-results}
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.58in}>{\raggedright\arraybackslash}p{1.18in}*{4}{>{\centering\arraybackslash}X}}
+\toprule
+Target & Unit & \shortstack{Gradient-boosted\\model} & Persistence & \shortstack{Rolling\\mean} & \shortstack{Daily seasonal\\naive} \\
+\midrule
+CPU & percentage points & 3.763 $\pm$ 0.052 & 6.381 $\pm$ 0.084 & 7.122 $\pm$ 0.097 & 7.146 $\pm$ 0.126 \\
+Memory & percentage points & 2.972 $\pm$ 0.063 & 4.066 $\pm$ 0.101 & 4.099 $\pm$ 0.075 & 3.414 $\pm$ 0.076 \\
+Network & Mbps & 42.422 $\pm$ 1.001 & 80.283 $\pm$ 1.224 & 91.628 $\pm$ 0.609 & 80.666 $\pm$ 1.573 \\
+Cost & USD/hour & 0.0089 $\pm$ 0.0001 & 0.0129 $\pm$ 0.0002 & 0.0111 $\pm$ 0.0002 & 0.0134 $\pm$ 0.0002 \\
+Carbon & gCO$_2$/hour, synthetic proxy & 4.026 $\pm$ 0.075 & 7.424 $\pm$ 0.147 & 7.882 $\pm$ 0.090 & 5.650 $\pm$ 0.147 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Additional gradient-boosted model metrics across the same ten synthetic generator seeds (mean $\pm$ sample SD).}
+\label{tab:synthetic-additional-metrics}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.70in}>{\raggedright\arraybackslash}p{1.45in}*{3}{>{\centering\arraybackslash}X}}
+\toprule
+Target & Unit & RMSE & $R^2$ & MASE \\
+\midrule
+CPU & percentage points & 4.718 $\pm$ 0.059 & 0.8588 $\pm$ 0.0031 & 0.8025 $\pm$ 0.0093 \\
+Memory & percentage points & 3.716 $\pm$ 0.072 & 0.6274 $\pm$ 0.0114 & 0.8698 $\pm$ 0.0265 \\
+Network & Mbps & 53.238 $\pm$ 1.132 & 0.8831 $\pm$ 0.0051 & 0.7267 $\pm$ 0.0215 \\
+Cost & USD/hour & 0.0112 $\pm$ 0.0002 & 0.4956 $\pm$ 0.0154 & 0.7335 $\pm$ 0.0131 \\
+Carbon & gCO$_2$/hour, synthetic proxy & 5.046 $\pm$ 0.091 & 0.9206 $\pm$ 0.0032 & 0.6578 $\pm$ 0.0085 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{External Trace Evaluation: VM Request Arrivals}
+\label{sec:azure-results}
+
+We obtained the official Azure Trace for Packing 2020 revision 1 release~\cite{azurePacking,protean2020}. Microsoft describes one logical zone over 14 days; the available timestamps are relative fractional days and the public documentation does not identify a geographic Azure region. The SQLite `vm` table contains 5,559,800 request rows. We counted 4,699,435 request starts in the observation window and excluded 860,365 negative-start rows, which represent requests already active before the window. In-window requests span 242 VM types and 1,698,148 anonymized tenants. Resource fields describe requested allocations, not measured utilization. The archive is distributed under CC BY 4.0 and was verified against the SHA-256 recorded in the evaluation manifest.
+
+The target is the count of request start times per 15-minute bin. We formed 1,340 forecastable origins from 1,344 bins, used an 80/20 chronological origin split, purged four origins at the boundary, and evaluated 268 one-hour-ahead forecasts. The model uses 1,068 training origins and the shared gradient-boosting settings. All methods use the same target bins. The single held-out run is summarized in Table~\ref{tab:azure-results}.
+
+\begin{table}[htbp]
+\caption{One-hour-ahead Azure VM request-arrival forecasts on the contiguous held-out period (268 origins). Errors are in requests per 15-minute target bin.}
+\label{tab:azure-results}
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}Xrrrr}
+\toprule
+Method & MAE & RMSE & $R^2$ & MASE \\
+\midrule
+Gradient boosting & 555.89 & 710.11 & 0.469 & 0.450 \\
+Origin persistence & 612.99 & 839.17 & 0.259 & 0.496 \\
+Four-bin rolling mean & 713.09 & 930.58 & 0.089 & 0.577 \\
+Daily seasonal naive & 765.07 & 993.41 & -0.038 & 0.619 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The model's MAE was 9.3\% lower than origin persistence for this one held-out segment; no confidence interval or significance test is reported. This is evidence only for forecasting request-arrival counts in one Azure zone. The trace does not contain the observed CPU utilization, memory use, network traffic, billing, metered energy, emissions, or geographic region needed to validate GreenMind-AI's five original forecasting heads or its multi-cloud cost/carbon claims. No values for cost or emissions were derived from this dataset.
+
+
+\section{Reproducibility Protocol}
+
+The repository includes commands to regenerate the default synthetic model artifacts, ten-seed sensitivity analysis, and Azure trace evaluation. The synthetic manifest records data duration, seeds, sample interval, horizon, purge rule, baseline definitions, estimator parameters, and software versions. The Azure manifest records dataset provenance, license, archive hash, schema counts, temporal split, features, software versions, result metrics, predictions, and artifact hashes. The repeated synthetic runs describe sensitivity to generated noise; the Azure result is one held-out period from one logical zone. Neither supports an inferential claim across production environments.
+
+To reproduce the Azure evaluation from the repository root, first install the pinned dependencies. Then run:
+\begin{verbatim}
+python -m pip install -r research/realworld/azure_packing/requirements.txt
+cd research/realworld/azure_packing
+python download_dataset.py
+python evaluate.py --dataset \
+  data/azurevmallocation_dataset2020_AzurePackingTraceV1.zip
+\end{verbatim}
+The downloader checks the pinned release hash; the evaluator opens the SQLite archive read-only and writes metrics, per-origin predictions, and a manifest. Full instructions and dataset attribution are provided in the repository's external-evaluation README and dataset notice.
+
+Further evaluation still requires more diverse traces such as Alibaba Cluster Trace or Google ClusterData 2019~\cite{alibabaTrace,googleTrace}. These traces do not directly provide billing or measured emissions labels. A cost study therefore needs billing exports or a disclosed price reconstruction. An emissions study needs metered or provider-reported energy where available, or an explicitly bounded estimate with documented power, PUE, intensity, and timing assumptions.
+
+All forecast methods should share feature-availability rules, forecast origins, chronological periods, and tuning budgets. Candidate baselines include horizon persistence, seasonal naive, an aligned rolling mean, ETS/SARIMA, gradient-boosted trees, and a suitable neural or probabilistic method. Report MAE, RMSE, MASE, and per-horizon, per-workload results; MASE avoids dependence on the target scale~\cite{hyndman2006}. If the study claims a difference in forecast accuracy, use paired origins and an autocorrelation-aware procedure such as the Diebold--Mariano framework where its assumptions are appropriate~\cite{diebold1995}.
+
+Forecasting and recommendation quality must be evaluated separately. A decision study should include no-action, current policy, cost-only, carbon-only, threshold, and combined-policy baselines under explicit SLO, deadline, capacity, and migration constraints. Outcomes should include dollars, gCO$_2$e with the accounting boundary, deadline misses, latency/SLO violations, migration overhead, and action failures. Estimates and observations should never be pooled without labels.
+
+\section{Discussion}
+
+This case illustrates that software breadth is not research evidence: a provider adapter does not establish telemetry validity, a deterministic carbon curve does not measure emissions, an agent label does not establish a learned method, and an API confidence field does not show calibrated uncertainty. The Azure trace provides useful external evidence for one workload-arrival target, but it does not test runtime consumption, prices, emissions, or decision outcomes.
+
+The corrections improve internal consistency but do not validate the assumed carbon-power relationship, generalize across providers or workload classes, or establish action outcomes or recommendation quality. The Azure result is a baseline comparison on one trace, not a generalization study. We claim no novelty for the forecasting model, carbon-intensity curve, agent architecture, or scenario formulas. Prior systems already combine carbon signals, forecasts, and scheduling~\cite{radovanovic2023,sukprasert2024,piontek2024}; future work needs a narrower method and direct comparative evidence.
+
+\section{Limitations and Threats to Validity}
+
+This single-project case study does not estimate how common these defects are. Static inspection can miss behavior in dependencies, deployment configuration, or runtime paths. We did not conduct a dedicated security, secret-handling, or privacy assessment; validate a live provider; reconcile billing; measure energy; or study operators. The external trace represents one logical Azure zone, one 14-day window, and one contiguous test period; requests are not independent observations, and the single split does not establish statistical significance or seasonal robustness. Synthetic scores do not establish real-world accuracy. We report no savings, emissions reductions, calibrated uncertainty, causal effects, or production safety.
+
+The synthetic results depend on the project's generated assumptions. The Azure trace strengthens workload evidence only for request-arrival counts; its requested allocation fields cannot substitute for runtime utilization. External validity beyond this trace and carbon-accounting validity remain unresolved.
+
+\clearpage
+\section{Conclusion}
+
+We audited the evidence path of an open-source multi-cloud cost and carbon prototype and identified timestamp, baseline, horizon, unit, and uncertainty-display inconsistencies. We implemented a purged chronological split, horizon-aligned baselines, hourly carbon-proxy semantics, artifact-version checks, and explicit uncertainty labels. The corrected models had lower mean MAE than three aligned baselines on five synthetic targets across ten generator seeds. On one public Azure trace, gradient boosting also reduced MAE relative to persistence for one-hour VM request-arrival counts on a single held-out segment. This narrow external result does not validate utilization, cost, carbon, cross-cloud transfer, or recommendations. Appropriate billing, energy, and operational evidence remain necessary for those claims.
+
+\section*{Data and Code Availability}
+Synthetic result artifacts are included under \texttt{research/manuscript/artifacts/}; the Azure evaluation code, metrics, predictions, and manifest are under \texttt{research/realworld/azure\_packing/}. The Azure Trace for Packing 2020 archive is not redistributed; it is available from the official release under CC BY 4.0 and is downloaded with a SHA-256 check. The evaluated code and artifacts are available in the public repository at commit \href{https://github.com/prathamforgelab/GreenMind-AI/tree/9a0a9fc34027074350163081410b6e7f3b5bf9d6}{\texttt{9a0a9fc34027074350163081410b6e7f3b5bf9d6}}. No billing, measured energy, or emissions dataset was used.
+
+\section*{Generative AI Disclosure}
+Generative AI was used to support source-code analysis, implementation of the corrective changes, and manuscript drafting. The authors are responsible for reviewing and verifying the implementation, experimental results, bibliographic details, and claims.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

@@ -72,8 +72,12 @@ def generate_series(
     }
     curve = _REGION_INTENSITY.get(region, _REGION_INTENSITY["us-east"])
     intensity_arr = np.array([curve[int(h) % 24] for h in hour.to_numpy()], dtype=float)
-    kwh_per_step = 0.35 * (STEP_MINUTES / 60)
-    carbon_gco2 = np.clip(intensity_arr * kwh_per_step + rng.normal(0, 5, n), 0, 500)
+    # gCO2/kWh multiplied by assumed kW gives an hourly gCO2 rate. The target
+    # is therefore a synthetic gCO2/hour proxy, not a 15-minute mass quantity.
+    assumed_power_kw = 0.35
+    carbon_gco2_per_hour = np.clip(
+        intensity_arr * assumed_power_kw + rng.normal(0, 5, n), 0, 2000
+    )
 
     df = pd.DataFrame({
         "timestamp": timestamps,
@@ -84,7 +88,7 @@ def generate_series(
         "storage": storage,
         "network": network,
         "cost_usd": cost_usd,
-        "carbon_gco2": carbon_gco2,
+        "carbon_gco2_per_hour": carbon_gco2_per_hour,
         "carbon_intensity_gco2_per_kwh": intensity_arr,
     })
 
@@ -94,7 +98,7 @@ def generate_series(
         df[f"{col}_rolling_std_1h"] = df[col].rolling(4, min_periods=1).std().fillna(0)
 
     # Targets: FORECAST_HORIZON steps ahead
-    for col in ["cpu", "memory", "network", "cost_usd", "carbon_gco2"]:
+    for col in ["cpu", "memory", "network", "cost_usd", "carbon_gco2_per_hour"]:
         df[f"future_{col}"] = df[col].shift(-FORECAST_HORIZON)
 
     df = df.dropna().reset_index(drop=True)

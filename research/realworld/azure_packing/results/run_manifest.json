@@ -1,0 +1,122 @@
+{
+  "artifact_sha256": {
+    "evaluate.py": "f25cc675f46592934b27df9455a9c2fbc803f1c0f442c4b513128aa434f316ca",
+    "metrics.csv": "14635f60fbc5e51925d4fa4cd0e14d67e0a47b894a256843368282dc0082317e",
+    "test_predictions.csv": "f6dba0fcdafc03b700230d274c09a8d3146a5802fec6aff21d22f86008ccbadd"
+  },
+  "created_utc": "2026-12-10T05:59:19.337133+00:00",
+  "dataset": {
+    "archive_sha256": "af967499c4f2c38bb37f8fbb202768115cff6c2e522272a498a414762d85fe16",
+    "coverage": "one logical Azure zone over 14 days",
+    "documentation_url": "https://github.com/Azure/AzurePublicDataset/blob/master/AzureTracesForPacking2020.md",
+    "excluded_rows": "negative relative starttime indicates requests already active before observation window",
+    "expected_release_archive_sha256": "af967499c4f2c38bb37f8fbb202768115cff6c2e522272a498a414762d85fe16",
+    "input_sha256": "af967499c4f2c38bb37f8fbb202768115cff6c2e522272a498a414762d85fe16",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "name": "Azure Trace for Packing 2020, revision 1, zone A",
+    "provenance": "official Microsoft AzurePublicDataset release",
+    "release_metadata": {
+      "arrival_count_max": 10748,
+      "arrival_count_mean": 3496.6034226190477,
+      "arrival_count_min": 1404,
+      "arrival_count_total": 4699435,
+      "distinct_tenants_in_window": 1698148,
+      "distinct_vm_types_in_window": 242,
+      "nonzero_15_minute_bins": 1344,
+      "priority_counts_in_window": {
+        "0": 4145524,
+        "1": 553911
+      },
+      "requests_with_missing_starttime": 0,
+      "requests_with_negative_starttime_excluded": 860365,
+      "requests_with_starttime_in_window": 4699435,
+      "sqlite_vm_rows": 5559800
+    },
+    "release_url": "https://github.com/Azure/AzurePublicDataset/releases/download/dataset-packing-2020/azurevmallocation_dataset2020_AzurePackingTraceV1.zip",
+    "sqlite_member": "packing_trace_zone_a_v1.sqlite",
+    "sqlite_member_sha256": "bb7e935b0bea31389b99060035f50371e384bb192baf8ed5e75b863f00b8159e",
+    "target": "VM requests whose relative starttime falls in each 15-minute bin",
+    "target_unit": "requests per 15-minute bin",
+    "time_basis": "relative fractional days; publication does not identify a geographic region"
+  },
+  "protocol": {
+    "baselines": {
+      "persistence": "observed count at forecast origin",
+      "rolling_mean": "mean of latest four available 15-minute bins ending at origin",
+      "seasonal_naive": "observed count at target timestamp one day earlier"
+    },
+    "feature_names": [
+      "request count at forecast origin",
+      "mean and population standard deviation of up to four 15-minute counts through origin",
+      "sine and cosine of relative time-of-day slot",
+      "relative position in the 14-day trace"
+    ],
+    "horizon_minutes": 60,
+    "horizon_samples": 4,
+    "mase_scale": 1235.1353874883287,
+    "metrics": {
+      "gradient_boosting": {
+        "mae": 555.8940025745812,
+        "mase": 0.4500672624278074,
+        "r2": 0.46940014347993664,
+        "rmse": 710.110375186046
+      },
+      "persistence": {
+        "mae": 612.9850746268656,
+        "mase": 0.49628978396723167,
+        "r2": 0.25900069960098704,
+        "rmse": 839.1724023676675
+      },
+      "rolling_mean": {
+        "mae": 713.0914179104477,
+        "mase": 0.5773386667841593,
+        "r2": 0.08877586278535188,
+        "rmse": 930.5825435370153
+      },
+      "seasonal_naive": {
+        "mae": 765.0746268656717,
+        "mase": 0.6194257201402557,
+        "r2": -0.03842611659455519,
+        "rmse": 993.4135856926891
+      }
+    },
+    "model": {
+      "class": "sklearn.ensemble.GradientBoostingRegressor",
+      "learning_rate": 0.08,
+      "max_depth": 3,
+      "n_estimators": 150,
+      "negative_predictions_clipped_at": 0.0,
+      "random_state": 42
+    },
+    "n_bins": 1344,
+    "n_forecast_origins": 1340,
+    "purged_origins": [
+      1068,
+      1069,
+      1070,
+      1071
+    ],
+    "sample_interval_minutes": 15,
+    "scope_limit": "does not evaluate utilization, network use, billing, energy, carbon, cross-cloud transfer, or operational decisions",
+    "source_dataset": "one 15-minute count series of VM request arrivals",
+    "split_by_forecast_origin": "chronological 80/20 over all targetable origins",
+    "split_index": 1072,
+    "test_origin_first": 1072,
+    "test_origin_last": 1339,
+    "test_rows": 268,
+    "train_origin_first": 0,
+    "train_origin_last": 1067,
+    "training_rows": 1068
+  },
+  "software": {
+    "numpy": "2.1.1",
+    "python": "3.12.16",
+    "scikit_learn": "1.5.2",
+    "sqlite": "3.54.1"
+  },
+  "source_sha256": {
+    "backend/app/ml/baseline.py": "9d5acb17faf8ea5261063637834f2d20c6499c69b2f7e90e99f04ac2cc61082e",
+    "backend/app/ml/protocol.py": "5fb0117d682c0fc029319434afe62c60350f37bf1939363f43c685c566c2880d",
+    "evaluate.py": "f25cc675f46592934b27df9455a9c2fbc803f1c0f442c4b513128aa434f316ca"
+  }
+}

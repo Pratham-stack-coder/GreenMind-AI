@@ -82,7 +82,6 @@ def get_predictions(
                 "predicted": forecast.predicted,
                 "delta_pct": forecast.delta_pct,
                 "anomaly": forecast.anomaly,
-                "confidence": forecast.confidence,
             }
             for dim, forecast in forecasts.items()
         },

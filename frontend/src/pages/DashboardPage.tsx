@@ -598,7 +598,7 @@ export default function DashboardPage() {
           <div className="flex items-center justify-between text-xs text-muted mt-2 flex-wrap gap-2">
             <span>Current: <strong>{metricsAvailable && metrics?.cpu != null ? `${metrics.cpu}%` : 'Unavailable'}</strong></span>
             <span>Forecast +60m: <strong className="text-emerald font-bold">{forecast?.cpu?.predicted != null ? `${forecast.cpu.predicted}%` : 'Unavailable'}</strong></span>
-            <span>Confidence: <strong>{forecast?.cpu?.confidence != null ? `${(forecast.cpu.confidence * 100).toFixed(0)}%` : 'Unavailable'}</strong></span>
+            <span>Point forecast only; prediction intervals are not calibrated.</span>
           </div>
         </div>
       </div>

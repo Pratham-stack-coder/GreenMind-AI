@@ -42,7 +42,6 @@ def forecast(req: PredictRequest):
                 predicted=fc.predicted,
                 delta_pct=fc.delta_pct,
                 anomaly=fc.anomaly,
-                confidence=fc.confidence,
             )
 
         risk = classify_risk_multi(forecasts["cpu"].predicted, forecasts["memory"].predicted)

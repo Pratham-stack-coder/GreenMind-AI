@@ -325,7 +325,6 @@ def predict(cpu: float = 45.0, hour: float = 12.0, day_of_week: int = 0):
             "predicted_cpu": pred.predicted,
             "delta_pct": pred.delta_pct,
             "anomaly": pred.anomaly,
-            "confidence": pred.confidence,
             "risk": classify_risk(pred.predicted),
         }
     except FileNotFoundError as exc:

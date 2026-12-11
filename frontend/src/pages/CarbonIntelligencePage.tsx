@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { Leaf, Wind, Clock, Globe, CheckCircle2 } from 'lucide-react'
+import { Leaf, Clock, Globe, Info } from 'lucide-react'
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip,
   ResponsiveContainer
@@ -28,22 +28,22 @@ export default function CarbonIntelligencePage() {
   })
 
   const curve: CarbonPoint[] = curveData?.curve || []
-  const greenScore = curveData?.green_score || 72
-  const greenHoursPct = analyticsData?.green_hours_pct || 45
+  const greenScore = curveData?.green_score
+  const greenHoursPct = analyticsData?.green_hours_pct
 
   // Identify best green window
   const minHour = curve.length
     ? curve.reduce((prev, curr) => (curr.carbon_intensity_gco2_per_kwh < prev.carbon_intensity_gco2_per_kwh ? curr : prev), curve[0])
-    : { hour: 3, carbon_intensity_gco2_per_kwh: 120 }
+    : null
 
   return (
     <div className="animate-fade-in">
       {/* Header */}
       <div className="flex items-center justify-between mb-4 flex-wrap gap-3">
         <div>
-          <h1 style={{ fontSize: 22, fontWeight: 800 }}>Carbon Intelligence &amp; Green Scheduling</h1>
+          <h1 style={{ fontSize: 22, fontWeight: 800 }}>Carbon Estimates &amp; Scheduling Heuristics</h1>
           <p className="text-secondary text-sm mt-1">
-            Real-time grid emissions telemetry, Scope 2 carbon tracking, and carbon-aware workload time-shifting
+            Illustrative regional intensity curves and modeled workload-shift estimates (DEMO data)
           </p>
         </div>
 
@@ -67,34 +67,36 @@ export default function CarbonIntelligencePage() {
       {/* Top metric cards */}
       <div className="grid-4 mb-4">
         <div className="card card-accent-emerald">
-          <div className="text-xs text-muted mb-1 font-semibold uppercase">Regional Green Score</div>
+          <div className="text-xs text-muted mb-1 font-semibold uppercase">Illustrative Curve Score</div>
           <div className="text-3xl font-black text-emerald">
-            {greenScore}
+            {greenScore ?? '—'}
             <span style={{ fontSize: 16, color: 'var(--text-muted)' }}>/100</span>
           </div>
-          <div className="text-xs text-emerald-700 mt-1">Grid sustainability rating</div>
+          <div className="text-xs text-emerald-700 mt-1">Heuristic score from a static curve</div>
         </div>
 
         <div className="card">
-          <div className="text-xs text-muted mb-1 font-semibold uppercase">Clean Energy Hours</div>
-          <div className="text-3xl font-black text-emerald">{greenHoursPct}%</div>
-          <div className="text-xs text-secondary mt-1">&lt; 250 gCO₂/kWh grid threshold</div>
+          <div className="text-xs text-muted mb-1 font-semibold uppercase">DEMO Hours Below Threshold</div>
+          <div className="text-3xl font-black text-emerald">{greenHoursPct != null ? `${greenHoursPct}%` : '—'}</div>
+          <div className="text-xs text-secondary mt-1">Static curve hours below 250 gCO₂/kWh</div>
         </div>
 
         <div className="card">
-          <div className="text-xs text-muted mb-1 font-semibold uppercase">Optimal Scheduling Window</div>
+          <div className="text-xs text-muted mb-1 font-semibold uppercase">Lowest-Intensity Hour (DEMO)</div>
           <div className="text-3xl font-black text-emerald">
-            {minHour.hour}:00 - {minHour.hour + 4}:00
+            {minHour ? `${minHour.hour}:00` : '—'}
           </div>
-          <div className="text-xs text-secondary mt-1">Lowest carbon intensity ({minHour.carbon_intensity_gco2_per_kwh} gCO₂/kWh)</div>
+          <div className="text-xs text-secondary mt-1">
+            {minHour ? `${minHour.carbon_intensity_gco2_per_kwh} gCO₂/kWh on the illustrative curve` : 'Curve unavailable'}
+          </div>
         </div>
 
         <div className="card">
-          <div className="text-xs text-muted mb-1 font-semibold uppercase">Weekly Carbon Footprint</div>
+          <div className="text-xs text-muted mb-1 font-semibold uppercase">7-Day Modeled Estimate</div>
           <div className="text-3xl font-black text-amber">
-            {analyticsData?.total_gco2 ? (analyticsData.total_gco2 / 1000).toFixed(1) : '18.4'} kg
+            {analyticsData?.total_gco2 != null ? `${(analyticsData.total_gco2 / 1000).toFixed(1)} kg` : '—'}
           </div>
-          <div className="text-xs text-secondary mt-1">Scope 2 emissions equivalent</div>
+          <div className="text-xs text-secondary mt-1">Estimated reference workload; not metered emissions</div>
         </div>
       </div>
 
@@ -105,10 +107,7 @@ export default function CarbonIntelligencePage() {
             <Leaf size={16} color="var(--emerald-600)" />
             <h3 style={{ fontSize: 15, fontWeight: 700 }}>24-Hour Carbon Intensity Curve ({region})</h3>
           </div>
-          <span className="badge badge-emerald">
-            <Wind size={12} className="mr-1 inline" />
-            LIVE RENEWABLES MODEL
-          </span>
+          <span className="badge badge-emerald">DEMO CURVE</span>
         </div>
 
         <div style={{ height: 230 }}>
@@ -138,60 +137,42 @@ export default function CarbonIntelligencePage() {
         <div className="card">
           <div className="flex items-center gap-2 mb-3">
             <Globe size={16} color="var(--emerald-600)" />
-            <h3 style={{ fontSize: 15, fontWeight: 700 }}>Cleanest Regional Grids</h3>
+            <h3 style={{ fontSize: 15, fontWeight: 700 }}>Curve Data Source</h3>
           </div>
-          <div className="space-y-3">
-            {[
-              { name: 'CA-CENTRAL (Montreal)', score: 94, source: 'Hydroelectric 92%', delta: '-68% vs us-east' },
-              { name: 'EU-WEST (Ireland)', score: 82, source: 'Wind & Hydro', delta: '-34% vs us-east' },
-              { name: 'US-WEST (Oregon)', score: 78, source: 'Hydro & Solar', delta: '-25% vs us-east' },
-              { name: 'US-EAST (N. Virginia)', score: 62, source: 'Natural Gas & Nuclear', delta: 'Baseline' },
-              { name: 'IN-NORTH (Mumbai/Delhi)', score: 48, source: 'Coal & Solar', delta: '+45% vs us-east' },
-            ].map(r => (
-              <div
-                key={r.name}
-                className="p-2 rounded flex items-center justify-between flex-wrap gap-2"
-                style={{ background: 'var(--bg-hover)', border: '1px solid var(--border)' }}
-              >
-                <div>
-                  <div style={{ fontSize: 13, fontWeight: 600 }}>{r.name}</div>
-                  <div className="text-xs text-muted">{r.source}</div>
-                </div>
-                <div className="text-right">
-                  <div className="text-sm font-bold text-emerald">{r.score}/100</div>
-                  <div className="text-xs text-secondary">{r.delta}</div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <p className="text-sm text-secondary" style={{ lineHeight: 1.6 }}>
+            This build uses fixed, illustrative hourly curves defined in the backend. Region names map to broad demo profiles; they do not identify a cloud facility or report its live electricity mix.
+          </p>
+          <p className="text-xs text-muted mt-3">
+            No provider telemetry, grid feed, workload energy meter, or independently verified regional comparison is connected.
+          </p>
         </div>
 
         <div className="card">
           <div className="flex items-center gap-2 mb-3">
             <Clock size={16} color="var(--emerald-600)" />
-            <h3 style={{ fontSize: 15, fontWeight: 700 }}>Time-Shift Scheduling Policy</h3>
+            <h3 style={{ fontSize: 15, fontWeight: 700 }}>Time-Shift Scenario (Illustrative)</h3>
           </div>
           <div className="p-3 rounded mb-3" style={{ background: '#F0FDF4', border: '1px solid rgba(22,163,74,0.2)' }}>
             <div className="text-sm font-bold text-emerald mb-1">
-              Active Recommendation: Shift Batch Jobs to 02:00 UTC
+              Example: compare the current hour with a lower-intensity hour
             </div>
             <p className="text-xs text-secondary" style={{ lineHeight: 1.5 }}>
-              Deferring automated data ingestion, ML batch inference, and database vacuuming to the 2 AM green window achieves an estimated <strong>28% Scope 2 carbon reduction</strong> with zero impact on user-facing SLAs.
+              The page applies fixed arithmetic to a static intensity curve. It does not schedule workloads or measure emissions, savings, or SLA impact.
             </p>
           </div>
 
           <div className="space-y-2 text-xs text-secondary">
             <div className="flex items-center gap-2">
-              <CheckCircle2 size={13} color="var(--emerald-600)" />
-              <span>Kubernetes CronJobs scheduled with carbon-aware annotations</span>
+              <Info size={13} color="var(--emerald-600)" />
+              <span>No Kubernetes or cloud job scheduler is connected</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 size={13} color="var(--emerald-600)" />
-              <span>Electricity Maps integration for live marginal emission factors</span>
+              <Info size={13} color="var(--emerald-600)" />
+              <span>No live electricity-intensity feed is configured</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 size={13} color="var(--emerald-600)" />
-              <span>Automated deferral buffers up to 8 hours for non-urgent tasks</span>
+              <Info size={13} color="var(--emerald-600)" />
+              <span>No automatic workload deferral is implemented</span>
             </div>
           </div>
         </div>
