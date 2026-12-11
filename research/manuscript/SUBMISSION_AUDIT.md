@@ -2,7 +2,7 @@
 
 **Audit date:** 11 December 2026
 
-**Working branch:** [`pratham/research-reproducibility`](https://github.com/prathamforgelab/GreenMind-AI/tree/pratham/research-reproducibility) (public). The manuscript pins the evaluated code and results to commit [`9a0a9fc34027074350163081410b6e7f3b5bf9d6`](https://github.com/prathamforgelab/GreenMind-AI/tree/9a0a9fc34027074350163081410b6e7f3b5bf9d6).
+**Working branch:** [`pratham/research-reproducibility`](https://github.com/Pratham-stack-coder/GreenMind-AI/tree/pratham/research-reproducibility) (public). The manuscript pins the evaluated code and results to commit [`ed08ae907ceb48b11ad08b744681672779785967`](https://github.com/Pratham-stack-coder/GreenMind-AI/tree/ed08ae907ceb48b11ad08b744681672779785967).
 **Decision:** improved research draft, not yet ready for direct journal submission.
 
 ## Evidence the manuscript can support
